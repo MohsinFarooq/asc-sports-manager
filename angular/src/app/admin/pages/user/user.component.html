@@ -1,0 +1,41 @@
+<app-nav-bar></app-nav-bar>
+<div class="container">
+  <button class="btn" (click)="showModal()">
+    <span>Add</span>
+  </button>
+  <br />
+  <br />
+  <nz-table
+    #Table
+    [nzData]="listOfUsers"
+    [nzPageSizeOptions]="[10, 20, 50]"
+    nzBordered
+    nzHideOnSinglePage="true"
+    nzShowSizeChanger="true"
+  >
+    <thead>
+    <tr>
+      <th>User Name</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let data of Table.data">
+      <td>{{ data.user_name }}</td>
+      <td>
+        <a
+          nz-popconfirm
+          nzPopconfirmTitle="Sure to delete?"
+          (nzOnConfirm)="deleteUser(data.user_name)"
+        >Delete</a
+        >
+      </td>
+    </tr>
+    </tbody>
+  </nz-table>
+</div>
+<app-create-user
+  [isVisible]="modalVisible"
+  [listOfUsers]="listOfUsers"
+  (modalClosed)="closeModal($event)"
+></app-create-user>

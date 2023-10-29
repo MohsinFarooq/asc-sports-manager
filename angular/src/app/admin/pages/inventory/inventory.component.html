@@ -1,0 +1,142 @@
+<app-nav-bar></app-nav-bar>
+<div class="container">
+  <div class="table-responsive">
+    <button class="btn" (click)="showItemModal()">
+      <span>Add</span>
+    </button>
+    <br />
+    <br />
+    <nz-table
+      #table
+      nzBordered
+      nzShowSizeChanger="true"
+      nzHideOnSinglePage="true"
+      [nzPageSizeOptions]="[10, 20, 50]"
+      [nzData]="listOfDisplayItems"
+    >
+      <thead>
+      <tr>
+        <th nzWidth="30%" nzCustomFilter>
+          Item
+          <nz-filter-trigger
+            [(nzVisible)]="searchVisible"
+            [nzActive]="searchValue.length > 0"
+            [nzDropdownMenu]="menu"
+          >
+            <span nz-icon nzType="search"></span>
+          </nz-filter-trigger>
+        </th>
+        <th nzWidth="30%">Game</th>
+        <th
+          nzWidth="20%"
+          [nzSortFn]="sortItem.sortFn"
+          [nzSortDirections]="sortItem.sortDirections"
+        >
+          Quantity
+        </th>
+        <th nzWidth="20%">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let data of table.data">
+        <td>{{ data.item }}</td>
+        <td>{{ data.game }}</td>
+        <ng-container *ngIf="!editCache[data.id].edit; else editTemplate">
+          <td>{{ data.quantity }}</td>
+          <td>
+            <a (click)="startEdit(data.id)">Edit</a>
+            <nz-divider nzType="vertical"></nz-divider>
+            <a
+              nz-popconfirm
+              nzPopconfirmTitle="Sure to delete?"
+              (nzOnConfirm)="deleteRow(data)"
+            >Delete</a
+            >
+          </td>
+        </ng-container>
+        <ng-template #editTemplate>
+          <td>
+            <nz-input-number
+              [(ngModel)]="editCache[data.id].data.quantity" nzId="quantity"
+            />
+          </td>
+          <td>
+            <a (click)="showPriceModal(data.id)" class="save">Save</a>
+            <a
+              nz-popconfirm
+              nzPopconfirmTitle="Sure to cancel?"
+              (nzOnConfirm)="cancelEdit(data.id)"
+            >Cancel</a
+            >
+          </td>
+        </ng-template>
+      </tr>
+      </tbody>
+    </nz-table>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <div class="ant-table-filter-dropdown">
+        <div class="search-box">
+          <input
+            type="text"
+            nz-input
+            placeholder="Search name"
+            [(ngModel)]="searchValue"
+          />
+          <button
+            nz-button
+            nzSize="small"
+            nzType="primary"
+            (click)="search()"
+            class="search-button"
+          >
+            Search
+          </button>
+          <button nz-button nzSize="small" (click)="reset()">Reset</button>
+        </div>
+      </div>
+    </nz-dropdown-menu>
+  </div>
+</div>
+<app-add-item
+  [isVisible]="itemModalVisible"
+  [listOfItems]="listOfItems"
+  (modalClosed)="closeItemModal($event)"
+></app-add-item>
+<nz-modal
+  [(nzVisible)]="priceModalVisible"
+  [nzTitle]="expenseModalTitle"
+  [nzContent]="expenseModalContent"
+  [nzFooter]="expenseModalFooter"
+  (nzOnCancel)="closePriceModal()"
+  nzCentered="true"
+>
+  <ng-template #expenseModalTitle>Add This Expense?</ng-template>
+  <ng-template #expenseModalContent>
+    <form nz-form [formGroup]="priceForm">
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="12" nzFor="price"
+        >Price
+        </nz-form-label>
+        <nz-form-control
+          [nzSm]="14"
+          [nzXs]="24"
+          nzErrorTip="Please enter cost of this expense!"
+        >
+          <nz-input-number
+            [nzMin]="0"
+            [nzStep]="10"
+            nzId="price"
+            formControlName="price"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-template>
+
+  <ng-template #expenseModalFooter>
+    <button nz-button nzType="primary" (click)="closePriceModal(true,itemId,true)">Yes</button>
+    <button nz-button nzType="default" (click)="closePriceModal(true, itemId)">
+      No
+    </button>
+  </ng-template>
+</nz-modal>

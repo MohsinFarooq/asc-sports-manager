@@ -1,0 +1,15 @@
+@import "../../../../assets/styles/colors.scss";
+
+.btn {
+  background: $deep-cerulean-500;
+  color: white;
+  font-weight: 500;
+
+  &:hover {
+    background-color: $deep-cerulean-600;
+  }
+}
+
+a {
+  color: $deep-cerulean-400 !important;
+}

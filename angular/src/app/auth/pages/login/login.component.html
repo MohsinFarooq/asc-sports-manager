@@ -1,0 +1,112 @@
+<nav class="navbar navbar-light bg-light">
+  <div class="container">
+    <a routerLink="/" class="navbar-brand logo d-flex flex-column">
+      <span class="fs-4">ASC SportsTracker</span>
+    </a>
+    <a routerLink="signup">
+      <button class="btn btn-light btn-outline-secondary">SignUp</button>
+    </a>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <div
+      class="card_container row d-flex justify-content-center align-items-center"
+    >
+      <div class="col col-xl-10">
+        <div class="card rounded-4">
+          <div class="row g-0">
+            <div class="col-md-6 d-none d-md-block">
+              <img
+                class="login_img img-fluid"
+                src="../../../../assets/images/login-cover.jpg"
+                alt="login form"
+              />
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+              <div class="card-body p-lg-5 p-4 text-black">
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                  <div class="d-flex align-items-center mb-3 pb-1">
+                    <span class="h1 fw-bold mb-0">Login</span>
+                  </div>
+                  <h5 class="fw-normal mb-3 pb-3">
+                    Sign in to your dashboard!
+                  </h5>
+                  <div class="mb-4 position-relative">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input
+                      type="text"
+                      id="email"
+                      class="form-control form-control-lg"
+                      formControlName="email"
+                    />
+                    <div
+                      *ngIf="
+                        loginForm.controls['email'].invalid &&
+                        loginForm.controls['email'].dirty
+                      "
+                      class="text-danger validation_text"
+                    >
+                      <div
+                        *ngIf="loginForm.controls['email'].hasError('required')"
+                      >
+                        Email is required.
+                      </div>
+                      <div
+                        *ngIf="loginForm.controls['email'].hasError('email')"
+                      >
+                        Enter a valid email.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-4 position-relative">
+                    <label class="form-label" for="password">Password</label>
+                    <input
+                      type="password"
+                      id="password"
+                      class="form-control form-control-lg"
+                      formControlName="password"
+                    />
+                    <div
+                      *ngIf="
+                        loginForm.controls['password'].invalid &&
+                        loginForm.controls['password'].dirty
+                      "
+                      class="text-danger validation_text"
+                    >
+                      <div
+                        *ngIf="
+                          loginForm.controls['password'].hasError('required')
+                        "
+                      >
+                        Password is required.
+                      </div>
+                    </div>
+                    <div *ngIf="loginForm.hasError('invalidCredentials')">
+                      <p
+                        class="text-danger validation_text"
+                        style="bottom: initial"
+                      >
+                        Invalid username or password.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="pt-1 mb-4">
+                    <button class="btn btn-lg w-100" type="submit">
+                      Login
+                    </button>
+                  </div>
+                  <p class="pb-lg-2">
+                    Not a student?&nbsp;
+                    <a routerLink="/admin">Login here</a>
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

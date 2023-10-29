@@ -1,0 +1,167 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum Role {
+  admin
+  moderator
+  student
+}
+
+model User {
+  id Int @id() @default(autoincrement())
+
+  email     String? @unique
+  user_name String? @unique
+  hash      String
+  role      Role    @default(student)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  student Student?
+
+  @@map("users")
+}
+
+model Student {
+  id Int @id() @default(autoincrement())
+
+  email String @unique
+
+  full_name     String
+  parentage     String
+  gender        Gender
+  mobile_number String
+  address       String
+
+  cus_reg     String
+  roll_number String
+  course      String
+  dob         String
+  batch       Int
+
+  user    User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id Int  @unique
+
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @updatedAt
+  Participant Participant?
+
+  @@map("students")
+}
+
+model Request {
+  id Int @id() @default(autoincrement())
+
+  email String @unique
+  hash  String
+
+  full_name     String
+  parentage     String
+  gender        Gender
+  mobile_number String
+  address       String
+
+  cus_reg     String
+  roll_number String
+  course      String
+  dob         String
+  batch       Int
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("requests")
+}
+
+model Inventory {
+  id Int @id() @default(autoincrement())
+
+  item     String
+  game     String
+  quantity Int
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([item, game])
+  @@map("inventory")
+}
+
+model Expense {
+  id Int @id() @default(autoincrement())
+
+  month          String
+  year           Int
+  total_expenses Int
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  expenses ExpensesEntry[]
+
+  @@unique([month, year])
+  @@map("expenses")
+}
+
+model ExpensesEntry {
+  id Int @id() @default(autoincrement())
+
+  item     String
+  game     String
+  quantity Int
+  price    Int
+
+  expenses    Expense @relation(fields: [expenses_Id], references: [id])
+  expenses_Id Int
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("expense_entries")
+}
+
+model Event {
+  id Int @id() @default(autoincrement())
+
+  title       String
+  description String @db.Text
+  last_date   String
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  participants Participant[]
+
+  @@map("events")
+}
+
+model Participant {
+  id Int @id() @default(autoincrement())
+
+  event_id Int
+  event    Event @relation(fields: [event_id], references: [id])
+
+  student_id Int     @unique
+  student    Student @relation(fields: [student_id], references: [id])
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([event_id, student_id])
+  @@map("participants")
+}

@@ -1,0 +1,18 @@
+@import "../../../../assets/styles/colors";
+
+.chart {
+  max-height: 500px;
+  max-width: 500px;
+}
+
+.active {
+  color: $deep-cerulean-700 !important;
+}
+
+.nav-link {
+  color: $deep-cerulean-400;
+}
+
+a {
+  color: $deep-cerulean-400;
+}

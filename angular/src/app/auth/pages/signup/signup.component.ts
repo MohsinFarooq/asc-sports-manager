@@ -1,0 +1,110 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { passwordMatchValidator } from '../../password-match.validator';
+import { UniqueEmailValidator } from '../../unique-email.validator';
+import { AuthService } from '../../auth.service';
+
+@Component({
+  selector: 'app-signup',
+  templateUrl: './signup.component.html',
+  styleUrls: ['./signup.component.scss'],
+})
+export class SignupComponent {
+  current = 0;
+  signupForm: FormGroup;
+  @ViewChild('showDialogButton') showDialogButton: ElementRef | undefined;
+
+  constructor(
+    private authService: AuthService,
+    emailUnique: UniqueEmailValidator,
+  ) {
+    this.signupForm = new FormGroup(
+      {
+        email: new FormControl(
+          '',
+          [Validators.required, Validators.email],
+          [emailUnique.validate.bind(emailUnique)],
+        ),
+        password: new FormControl('', [
+          Validators.required,
+          Validators.minLength(8),
+        ]),
+        confirmPassword: new FormControl('', [
+          Validators.required,
+          Validators.minLength(8),
+        ]),
+        cusReg: new FormControl('', [Validators.required]),
+        rollNumber: new FormControl('', [Validators.required]),
+        course: new FormControl('', [Validators.required]),
+        dob: new FormControl('', [Validators.required]),
+        batch: new FormControl('', [Validators.required]),
+        fullName: new FormControl('', [Validators.required]),
+        parentage: new FormControl('', [Validators.required]),
+        gender: new FormControl('', [Validators.required]),
+        mobileNumber: new FormControl('', [Validators.required]),
+        address: new FormControl('', [Validators.required]),
+      },
+      { validators: passwordMatchValidator() },
+    );
+  }
+
+  pre(): void {
+    this.current--;
+  }
+
+  next(): void {
+    if (this.current === 0) {
+      Object.values(['email', 'password', 'confirmPassword']).forEach(
+        (control) => {
+          this.signupForm.controls[control].markAsDirty();
+        },
+      );
+      if (this.areValidFields(['email', 'password', 'confirmPassword'])) {
+        this.current++;
+      }
+    } else if (
+      this.current === 1 &&
+      this.areValidFields(['cusReg', 'rollNumber', 'course', 'dob', 'batch'])
+    ) {
+      this.current++;
+    } else {
+      this.signupForm.setErrors({ allRequired: true });
+    }
+  }
+
+  onSubmit(): void {
+    if (
+      this.areValidFields([
+        'fullName',
+        'parentage',
+        'gender',
+        'mobileNumber',
+        'address',
+      ])
+    ) {
+      const signupBody = { ...this.signupForm.value };
+      delete signupBody.confirmPassword;
+      signupBody.batch = Number(signupBody.batch);
+      console.log(signupBody);
+      this.authService.signup(signupBody).subscribe(() => {
+        this.showDialogButton?.nativeElement.click();
+      });
+    } else {
+      this.signupForm.setErrors({ allRequired: true });
+    }
+  }
+
+  areValidFields = (controls: string[]): boolean => {
+    return controls.every((control) => this.signupForm.controls[control].valid);
+  };
+
+  numberInputChange(event: Event, length: number) {
+    const input = event.target as HTMLInputElement;
+    const sanitizedValue = input.value.replace(/[^0-9]/g, '');
+    if (sanitizedValue.length > length) {
+      input.value = sanitizedValue.slice(0, length);
+    } else {
+      input.value = sanitizedValue;
+    }
+  }
+}

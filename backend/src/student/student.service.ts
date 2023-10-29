@@ -1,0 +1,86 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { HandleRequestDto } from '../dto';
+
+@Injectable()
+export class StudentService {
+  constructor(private prisma: PrismaService) {}
+
+  async handleRequest(dto: HandleRequestDto) {
+    const request = await this.prisma.request.findUnique({
+      where: { email: dto.email },
+    });
+    if (request) {
+      if (dto.approve) {
+        await this.prisma.user.create({
+          data: {
+            email: request.email,
+            hash: request.hash,
+            student: {
+              create: {
+                email: request.email,
+                mobile_number: request.mobile_number,
+                full_name: request.full_name,
+                parentage: request.parentage,
+                gender: request.gender,
+                address: request.address,
+                cus_reg: request.cus_reg,
+                roll_number: request.roll_number,
+                course: request.course,
+                dob: request.dob,
+                batch: request.batch,
+              },
+            },
+          },
+        });
+      }
+      await this.prisma.request.delete({ where: { email: dto.email } });
+    }
+  }
+
+  async getStudents() {
+    return this.prisma.student.findMany({
+      select: {
+        full_name: true,
+        course: true,
+        batch: true,
+        gender: true,
+        dob: true,
+        email: true,
+        mobile_number: true,
+        parentage: true,
+        cus_reg: true,
+        roll_number: true,
+        address: true,
+      },
+    });
+  }
+
+  async deleteStudent(email: string) {
+    const student = await this.prisma.student.findUnique({
+      where: { email },
+    });
+    if (student) {
+      await this.prisma.student.delete({ where: { email: student.email } });
+      await this.prisma.user.delete({ where: { email: student.email } });
+    }
+  }
+
+  async getRequests() {
+    return this.prisma.request.findMany({
+      select: {
+        full_name: true,
+        course: true,
+        batch: true,
+        gender: true,
+        dob: true,
+        email: true,
+        mobile_number: true,
+        parentage: true,
+        cus_reg: true,
+        roll_number: true,
+        address: true,
+      },
+    });
+  }
+}

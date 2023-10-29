@@ -1,0 +1,36 @@
+@import "../../../../assets/styles/colors.scss";
+@import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
+
+.container {
+  max-width: 300px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  .title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: "Solitreo", cursive;
+  }
+
+  .login-form-margin {
+    margin-bottom: 16px;
+
+    a {
+      color: $deep-cerulean-400;
+
+      &:hover {
+        color: $deep-cerulean-700 !important;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .login-form-button {
+    width: 100%;
+  }
+}
+
+

@@ -1,0 +1,19 @@
+@import "../../assets/styles/colors.scss";
+@import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
+
+:host {
+  .logo {
+    font-family: "Solitreo", cursive;
+    color: $deep-cerulean-900;
+  }
+
+  .btn {
+    background: $deep-cerulean-500;
+    color: white;
+    font-weight: 500;
+
+    &:hover {
+      background-color: $deep-cerulean-600;
+    }
+  }
+}

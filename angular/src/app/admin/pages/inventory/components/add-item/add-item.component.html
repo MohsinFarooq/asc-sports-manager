@@ -1,0 +1,77 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="modalFooter"
+  nzCentered="true"
+  (nzOnCancel)="handleCancel()"
+>
+  <ng-template #modalTitle>Add New Item</ng-template>
+
+  <ng-template #modalContent>
+    <form nz-form [formGroup]="addItemForm" (ngSubmit)="submitForm()">
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="item">Item</nz-form-label>
+        <nz-form-control
+          [nzSm]="14"
+          [nzXs]="24"
+          nzErrorTip="Please enter item name!"
+        >
+          <input nz-input formControlName="item" id="item" nzStatus="error" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="game">Game</nz-form-label>
+        <nz-form-control
+          [nzSm]="14"
+          [nzXs]="24"
+          nzErrorTip="Please enter name of the sports!"
+        >
+          <input nz-input id="game" formControlName="game" nzStatus="error" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="12" nzFor="quantity"
+        >Quantity
+        </nz-form-label>
+        <nz-form-control
+          [nzSm]="14"
+          [nzXs]="24"
+          nzErrorTip="Please enter quantity of this item!"
+        >
+          <nz-input-number
+            [nzMin]="0"
+            [nzStep]="1"
+            nzId="quantity"
+            formControlName="quantity"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSm]="6" [nzXs]="12" nzFor="price"
+        >Price
+        </nz-form-label>
+        <nz-form-control
+          [nzSm]="14"
+          [nzXs]="24"
+          nzErrorTip="Please enter price of this item!"
+        >
+          <nz-input-number
+            [nzMin]="0"
+            [nzStep]="10"
+            nzId="price"
+            formControlName="price"
+          ></nz-input-number>
+          <div *ngIf="addItemForm.errors" class="ant-form-item-explain-error">
+            Item already exists!
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-template>
+
+  <ng-template #modalFooter>
+    <button nz-button nzType="primary" (click)="submitForm()">Confirm</button>
+    <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+  </ng-template>
+</nz-modal>

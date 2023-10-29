@@ -1,0 +1,44 @@
+<app-nav-bar></app-nav-bar>
+<div class="container">
+  <button class="btn" (click)="showModal()">Add</button>
+  <br />
+  <br />
+  <nz-table
+    #table
+    nzBordered
+    nzShowSizeChanger="true"
+    nzHideOnSinglePage="true"
+    [nzPageSizeOptions]="[10, 20, 50]"
+    [nzData]="listOfEvents"
+  >
+    <thead>
+    <tr>
+      <th>Title</th>
+      <th>Last Date</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let data of table.data">
+      <td>{{ data.title }}</td>
+      <td>{{ data.last_date }}</td>
+      <td>
+        <a (click)="showModal(data)">Edit</a>
+        <nz-divider nzType="vertical"></nz-divider>
+        <a
+          nz-popconfirm
+          nzPopconfirmTitle="Sure to delete?"
+          (nzOnConfirm)="deleteRow(data.id)"
+        >Delete</a
+        >
+      </td>
+    </tr>
+    </tbody>
+  </nz-table>
+</div>
+
+<app-create-event
+  [isVisible]="isVisible"
+  (modalClosed)="closeModal($event)"
+  [event]="editEvent"
+></app-create-event>

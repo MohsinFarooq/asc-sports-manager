@@ -1,0 +1,33 @@
+@import "../../../../assets/styles/colors";
+
+:host {
+  .search-box {
+    padding: 8px;
+  }
+
+  .search-box input {
+    width: 188px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .search-box button {
+    width: 90px;
+  }
+
+  .search-button {
+    margin-right: 8px;
+  }
+
+  .active {
+    color: $deep-cerulean-700 !important;
+  }
+
+  .nav-link {
+    color: $deep-cerulean-400;
+  }
+
+  a {
+    color: $deep-cerulean-400;
+  }
+}

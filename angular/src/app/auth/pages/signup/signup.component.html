@@ -1,0 +1,349 @@
+<nav class="navbar navbar-light bg-light">
+  <div class="container">
+    <a routerLink="/" class="navbar-brand logo d-flex flex-column">
+      <span class="fs-4">ASC SportsTracker</span>
+    </a>
+    <a routerLink="">
+      <button class="btn btn-light btn-outline-secondary">Login</button>
+    </a>
+  </div>
+</nav>
+
+<section>
+  <div class="form_container container my-5">
+    <h3 class="text-center">Sign up to get started!</h3>
+    <p class="text-center">
+      Providing wrong credentials will result in rejection of your registration.
+    </p>
+    <div class="card p-1 p-md-5">
+      <nz-steps [nzCurrent]="current" class="d-md-flex d-none">
+        <nz-step nzTitle="Registration Details"></nz-step>
+        <nz-step nzTitle="Academic Details"></nz-step>
+        <nz-step nzTitle="Personal Details"></nz-step>
+      </nz-steps>
+
+      <div class="m-2 m-md-5 mb-md-0 bg-body-tertiary rounded-1">
+        <div class="p-3 p-md-5 text-start">
+          <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+            <div class="steps_content position-relative">
+              <div *ngIf="current === 0">
+                <div class="mb-4 position-relative">
+                  <label class="form-label" for="email">Email Address</label>
+                  <input
+                    type="text"
+                    id="email"
+                    class="form-control"
+                    formControlName="email"
+                  />
+                  <div
+                    *ngIf="
+                      signupForm.controls['email'].invalid &&
+                      signupForm.controls['email'].dirty
+                    "
+                    class="validation_text text-danger"
+                  >
+                    <div
+                      *ngIf="signupForm.controls['email'].hasError('required')"
+                    >
+                      Email is required.
+                    </div>
+                    <div *ngIf="signupForm.controls['email'].hasError('email')">
+                      Enter a valid email.
+                    </div>
+                    <div
+                      *ngIf="
+                        signupForm.controls['email'].hasError('emailTaken')
+                      "
+                    >
+                      Email is already taken.
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-4 position-relative">
+                  <label class="form-label" for="password">Password</label>
+                  <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    formControlName="password"
+                  />
+                  <div
+                    *ngIf="
+                      signupForm.controls['password'].invalid &&
+                      signupForm.controls['password'].dirty
+                    "
+                    class="validation_text text-danger"
+                  >
+                    <div
+                      *ngIf="
+                        signupForm.controls['password'].hasError('required')
+                      "
+                    >
+                      Password is required.
+                    </div>
+                    <div
+                      *ngIf="
+                        signupForm.controls['password'].hasError('minlength')
+                      "
+                    >
+                      Password must 8 characters or longer.
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-4 position-relative">
+                  <label class="form-label" for="confirm-password"
+                  >Confirm Password</label
+                  >
+                  <input
+                    type="password"
+                    id="confirm-password"
+                    class="form-control"
+                    formControlName="confirmPassword"
+                  />
+                  <div
+                    *ngIf="
+                      signupForm.controls['confirmPassword'].invalid &&
+                      signupForm.controls['confirmPassword'].dirty
+                    "
+                    class="validation_text text-danger"
+                  >
+                    <div
+                      *ngIf="
+                        signupForm.controls['confirmPassword'].hasError(
+                          'required'
+                        )
+                      "
+                    >
+                      Confirm Password is required.
+                    </div>
+                    <div
+                      *ngIf="
+                        signupForm.controls['confirmPassword'].hasError(
+                          'minlength'
+                        )
+                      "
+                    >
+                      Password must 8 characters or longer.
+                    </div>
+                  </div>
+                </div>
+                <div
+                  *ngIf="
+                    !signupForm.controls['confirmPassword'].errors &&
+                    signupForm.hasError('passwordMismatch')
+                  "
+                >
+                  <p
+                    class="text-danger validation_text"
+                    style="bottom: -2.2rem"
+                  >
+                    Passwords dont match.
+                  </p>
+                </div>
+              </div>
+              <div *ngIf="current === 1">
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="cus-reg"
+                  >CUS Registration</label
+                  >
+                  <input
+                    type="text"
+                    id="cus-reg"
+                    class="form-control form-control-sm"
+                    formControlName="cusReg"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="roll-number"
+                  >Class Roll number</label
+                  >
+                  <input
+                    type="text"
+                    id="roll-number"
+                    class="form-control form-control-sm"
+                    formControlName="rollNumber"
+                    (input)="numberInputChange($event, 20)"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="course">Course</label>
+                  <input
+                    type="text"
+                    id="course"
+                    class="form-control form-control-sml"
+                    formControlName="course"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="dob"
+                  >Date of birth</label
+                  >
+                  <input
+                    type="date"
+                    id="dob"
+                    class="form-control form-control-sm"
+                    formControlName="dob"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="batch">Batch</label>
+                  <input
+                    type="text"
+                    id="batch"
+                    class="form-control form-control-sm"
+                    formControlName="batch"
+                    (input)="numberInputChange($event, 4)"
+                  />
+                </div>
+                <div *ngIf="signupForm.hasError('allRequired')">
+                  <p
+                    class="text-danger validation_text"
+                    style="bottom: -2.2rem"
+                  >
+                    All fields are required.
+                  </p>
+                </div>
+              </div>
+              <div *ngIf="current === 2">
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="name">Full Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    class="form-control form-control-sm"
+                    formControlName="fullName"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="parentage"
+                  >Parentage</label
+                  >
+                  <input
+                    type="text"
+                    id="parentage"
+                    class="form-control form-control-sm"
+                    formControlName="parentage"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm">Gender</label>
+                  <select
+                    class="form-select form-select-sm"
+                    formControlName="gender"
+                  >
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="mobile-number"
+                  >Contact number</label
+                  >
+                  <input
+                    type="text"
+                    id="mobile-number"
+                    class="form-control form-control-sm"
+                    formControlName="mobileNumber"
+                    (input)="numberInputChange($event, 10)"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label-sm" for="address"
+                  >Home Address</label
+                  >
+                  <input
+                    type="text"
+                    id="address"
+                    class="form-control form-control-sm"
+                    formControlName="address"
+                  />
+                </div>
+                <div *ngIf="signupForm.hasError('allRequired')">
+                  <p
+                    class="text-danger validation_text"
+                    style="bottom: -2.2rem"
+                  >
+                    All fields are required.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="steps-action">
+              <button
+                nz-button
+                nzType="default"
+                (click)="pre()"
+                *ngIf="current > 0"
+              >
+                <span>Previous</span>
+              </button>
+              <button
+                nz-button
+                nzType="default"
+                (click)="next()"
+                *ngIf="current < 2"
+              >
+                <span>Next</span>
+              </button>
+              <button
+                type="submit"
+                nz-button
+                nzType="primary"
+                *ngIf="current === 2"
+              >
+                <span>Submit</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div
+  class="modal fade"
+  id="signupDialog"
+  tabindex="-1"
+  aria-labelledby="signupDialogLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="signupDialogLabel">
+          Registration completed successfully
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        Now you can login to your dashboard after sports department has verified
+        your registration.
+      </div>
+      <div class="modal-footer">
+        <a routerLink="/auth">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button
+  #showDialogButton
+  type="button"
+  class="btn btn-primary d-none"
+  data-bs-toggle="modal"
+  data-bs-target="#signupDialog"
+></button>

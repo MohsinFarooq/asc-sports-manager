@@ -1,0 +1,140 @@
+<app-nav-bar></app-nav-bar>
+<div class="container">
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link active"
+        id="students-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#students"
+        type="button"
+        role="tab"
+        aria-controls="students"
+        aria-selected="true"
+        (click)="getStudents()"
+      >
+        Students
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        id="requests-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#requests"
+        type="button"
+        role="tab"
+        aria-controls="requests"
+        aria-selected="false"
+      >
+        Requests
+      </button>
+    </li>
+  </ul>
+  <div class="tab-content" id="myTabContent">
+    <div
+      class="tab-pane fade show active table-responsive"
+      id="students"
+      role="tabpanel"
+      aria-labelledby="students-tab"
+    >
+      <nz-table
+        #Table
+        [nzData]="listOfDisplayStudents"
+        [nzPageSizeOptions]="[10, 20, 50]"
+        nzShowSizeChanger="true"
+        nzHideOnSinglePage="true"
+        nzBordered
+      >
+        <thead>
+        <tr>
+          <th nzCustomFilter>
+            Name
+            <nz-filter-trigger
+              [(nzVisible)]="visible"
+              [nzActive]="searchValue.length > 0"
+              [nzDropdownMenu]="menu"
+            >
+              <span nz-icon nzType="search"></span>
+            </nz-filter-trigger>
+          </th>
+          <th
+            [nzFilters]="listOfColumns[0].listOfFilter"
+            [nzFilterFn]="listOfColumns[0].filterFn"
+          >
+            Gender
+          </th>
+          <th>Email</th>
+          <th>CUS Reg</th>
+          <th>Roll Number</th>
+          <th>Course</th>
+          <th>Parentage</th>
+          <th>Contact</th>
+          <th>Address</th>
+          <th>DOB</th>
+          <th
+            [nzSortFn]="listOfColumns[1].sortFn"
+            [nzSortDirections]="listOfColumns[1].sortDirections"
+          >
+            Batch
+          </th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let data of Table.data">
+          <td>{{ data.full_name }}</td>
+          <td>{{ data.gender }}</td>
+          <td>{{ data.email }}</td>
+          <td>{{ data.cus_reg }}</td>
+          <td>{{ data.roll_number }}</td>
+          <td>{{ data.course }}</td>
+          <td>{{ data.parentage }}</td>
+          <td>{{ data.mobile_number }}</td>
+          <td>{{ data.address }}</td>
+          <td>{{ data.dob }}</td>
+          <td>{{ data.batch }}</td>
+          <td>
+            <a
+              nz-popconfirm
+              nzPopconfirmTitle="Sure to delete?"
+              (nzOnConfirm)="deleteRow(data.email)"
+            >Delete</a
+            >
+          </td>
+        </tr>
+        </tbody>
+      </nz-table>
+      <nz-dropdown-menu #menu="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div class="search-box">
+            <input
+              type="text"
+              nz-input
+              placeholder="Search name"
+              [(ngModel)]="searchValue"
+            />
+            <button
+              nz-button
+              nzSize="small"
+              nzType="primary"
+              (click)="search()"
+              class="search-button"
+            >
+              Search
+            </button>
+            <button nz-button nzSize="small" (click)="reset()">Reset</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+    </div>
+    <div
+      class="tab-pane fade table-responsive"
+      id="requests"
+      role="tabpanel"
+      aria-labelledby="requests-tab"
+    >
+      <app-requests [filterList]="listOfColumns"></app-requests>
+    </div>
+  </div>
+</div>

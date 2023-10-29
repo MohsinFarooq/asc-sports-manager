@@ -1,0 +1,97 @@
+<form class="d-flex justify-content-between my-2" nz-form [formGroup]="expenseForm">
+  <div>
+    <nz-form-label class="fw-bold ms-3" nzFor="month">Month</nz-form-label>
+    <nz-select
+      nzId="month"
+      [nzOptionOverflowSize]="4"
+      [nzSelectOnTab]="true"
+      formControlName="month"
+    >
+      <nz-option
+        *ngFor="let month of months"
+        [nzValue]="month"
+        [nzLabel]="month.charAt(0).toUpperCase() + month.slice(1)"
+      ></nz-option>
+    </nz-select>
+    <nz-form-label class="fw-bold ms-3" nzFor="month">Year</nz-form-label>
+    <nz-select
+      nzId="year"
+      [nzOptionOverflowSize]="4"
+      [nzSelectOnTab]="true"
+      formControlName="year"
+    >
+      <nz-option
+        *ngFor="let year of years"
+        [nzValue]="year"
+        [nzLabel]="year"
+      ></nz-option>
+    </nz-select>
+  </div>
+  <button class="btn" (click)="fetchExpenses()">Fetch</button>
+</form>
+<nz-table
+  #filterTable
+  [nzData]="listOfDisplayExpenses"
+  [nzPageSizeOptions]="[10, 20, 50]"
+  [nzBordered]="true"
+  nzShowSizeChanger="true"
+  nzHideOnSinglePage="true"
+>
+  <thead>
+  <tr>
+    <th nzCustomFilter>
+      Item
+      <nz-filter-trigger
+        [(nzVisible)]="visible"
+        [nzActive]="searchValue.length > 0"
+        [nzDropdownMenu]="menu"
+      >
+        <span nz-icon nzType="search"></span>
+      </nz-filter-trigger>
+    </th>
+    <th>Game</th>
+    <th
+      [nzSortFn]="listOfColumns[0].sortFn"
+      [nzSortDirections]="listOfColumns[0].sortDirections"
+    >
+      Quantity
+    </th>
+    <th
+      [nzSortFn]="listOfColumns[1].sortFn"
+      [nzSortDirections]="listOfColumns[1].sortDirections"
+    >
+      Cost
+    </th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let data of filterTable.data">
+    <td>{{ data.item }}</td>
+    <td>{{ data.game }}</td>
+    <td>{{ data.quantity }}</td>
+    <td>{{ data.price + " ₹" }}</td>
+  </tr>
+  </tbody>
+</nz-table>
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown">
+    <div class="search-box">
+      <input
+        type="text"
+        nz-input
+        placeholder="Search name"
+        [(ngModel)]="searchValue"
+      />
+      <button
+        nz-button
+        nzSize="small"
+        nzType="primary"
+        (click)="search()"
+        class="search-button"
+      >
+        Search
+      </button>
+      <button nz-button nzSize="small" (click)="reset()">Reset</button>
+    </div>
+  </div>
+</nz-dropdown-menu>

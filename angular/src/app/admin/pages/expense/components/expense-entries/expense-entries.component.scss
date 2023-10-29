@@ -1,0 +1,33 @@
+@import "../../../../../../assets/styles/colors";
+
+nz-select {
+  width: 120px;
+}
+
+.btn {
+  background: $deep-cerulean-500;
+  color: white;
+  font-weight: 500;
+
+  &:hover {
+    background-color: $deep-cerulean-600;
+  }
+}
+
+.search-box {
+  padding: 8px;
+}
+
+.search-box input {
+  width: 188px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.search-box button {
+  width: 90px;
+}
+
+.search-button {
+  margin-right: 8px;
+}

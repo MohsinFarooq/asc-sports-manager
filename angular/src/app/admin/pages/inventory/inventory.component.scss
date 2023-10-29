@@ -1,0 +1,23 @@
+@import "../../../../assets/styles/colors.scss";
+
+.save {
+  margin-right: 8px;
+}
+
+.ant-form-item {
+  margin-bottom: 0;
+}
+
+.btn {
+  background: $deep-cerulean-500;
+  color: white;
+  font-weight: 500;
+
+  &:hover {
+    background-color: $deep-cerulean-600;
+  }
+}
+
+a {
+  color: $deep-cerulean-400 !important;
+}

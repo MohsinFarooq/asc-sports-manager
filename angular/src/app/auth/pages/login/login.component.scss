@@ -1,0 +1,43 @@
+@import "../../../../assets/styles/colors";
+@import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
+
+:host {
+  .logo {
+    font-family: "Solitreo", cursive;
+    color: $deep-cerulean-900;
+  }
+
+  .card_container {
+    height: calc(100vh - 6rem);
+
+    .login_img {
+      border-radius: 1rem 0 0 1rem;
+      object-fit: cover;
+      object-position: center;
+      height: 100%;
+    }
+
+    .validation_text {
+      position: absolute;
+      bottom: -1.7rem;
+    }
+  }
+
+  .btn {
+    background: $deep-cerulean-500;
+    color: white;
+    font-weight: 500;
+
+    &:hover {
+      background-color: $deep-cerulean-600;
+    }
+  }
+
+  h5 {
+    letter-spacing: 1px;
+  }
+
+  a {
+    color: $deep-cerulean-500;
+  }
+}

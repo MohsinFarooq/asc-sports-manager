@@ -22,15 +22,16 @@
     "bootstrap": "^5.3.1",
     "chart.js": "^4.4.0",
     "chartjs-plugin-datalabels": "^2.2.0",
-    "ng-zorro-antd": "15.1.0",
+    "ng-zorro-antd": "^15.1.0",
     "prettier": "^3.0.1",
     "rxjs": "~7.5.0",
     "tslib": "^2.3.0",
+    "yarm": "^0.4.0",
     "zone.js": "~0.12.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^15.0.2",
-    "@angular/cli": "~15.0.2",
+    "@angular/cli": "^15.2.10",
     "@angular/compiler-cli": "^15.0.0",
     "@types/jasmine": "~4.3.0",
     "jasmine-core": "~4.5.0",

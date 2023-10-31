@@ -11,19 +11,23 @@ import { StudentuserService } from '../studentuser.service';
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent {
-  events: any;
+  
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private userService: StudentuserService,
   ) {}
-
-  ngOnInit(): void {
-    this.userService.getEvents().subscribe((event) => {
-      this.events = event;
-    });
+  openPopup(event: Event  | undefined) {
+    if (event) {
+      event.preventDefault(); // Prevent the default form submission
+      this.router.navigate(['/popup']); // Navigate to the new page
+    }
   }
+  openNewPageClick() {
+    this.openPopup(event); // Call your original function with the event argument
+  }
+  
   logout() {
     const id = localStorage.getItem('userId');
     if (id) {
@@ -41,5 +45,7 @@ export class HomeComponent {
       );
     }
   }
+ 
+ 
   
 }

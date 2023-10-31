@@ -6,9 +6,10 @@ import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { en_US, NZ_I18N } from 'ng-zorro-antd/i18n';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { PopupComponent } from './popup/popup.component';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, PopupComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

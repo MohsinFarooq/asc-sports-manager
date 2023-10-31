@@ -3,60 +3,14 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Component, OnInit } from '@angular/core';
 
-
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class StudentuserService implements OnInit{
+export class StudentuserService {
   private apiUrl = 'http://localhost:3000';
 
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
   getEvents(): Observable<any> {
     return this.http.get(`${this.apiUrl}/event`);
-  }
-  ngOnInit() {
-    // Add your JavaScript code here
-    document.addEventListener("DOMContentLoaded", function(event) {
-   
-      const showNavbar = (toggleId: string, navId: string, bodyId: string, headerId: string) =>{
-      const toggle = document.getElementById(toggleId),
-      nav = document.getElementById(navId),
-      bodypd = document.getElementById(bodyId),
-      headerpd = document.getElementById(headerId)
-      
-      // Validate that all variables exist
-      if(toggle && nav && bodypd && headerpd){
-      toggle.addEventListener('click', ()=>{
-      // show navbar
-      nav.classList.toggle('show')
-      // change icon
-      toggle.classList.toggle('bx-x')
-      // add padding to body
-      bodypd.classList.toggle('body-pd')
-      // add padding to header
-      headerpd.classList.toggle('body-pd')
-      })
-      }
-      }
-      
-      showNavbar('header-toggle','nav-bar','body-pd','header')
-      
-      /*===== LINK ACTIVE =====*/
-      const linkColor = document.querySelectorAll('.nav_link')
-      
-      function colorLink(this: any){
-      if(linkColor){
-      linkColor.forEach(l=> l.classList.remove('active'))
-      this.classList.add('active')
-      }
-      }
-      linkColor.forEach(l=> l.addEventListener('click', colorLink))
-      
-       // Your code to run since DOM is loaded and ready
-      });
-    document.addEventListener("DOMContentLoaded", function(event) {
-      // Your existing JavaScript code
-    });
   }
 }

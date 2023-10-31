@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import {
   Body,
   Controller,
@@ -5,9 +6,12 @@ import {
   HttpStatus,
   Post,
   Headers,
+  UseGuards,
+  Req,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto, SignupDto } from '../dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('auth')
 export class AuthController {
@@ -23,6 +27,12 @@ export class AuthController {
   signup(@Body() dto: SignupDto) {
     return this.service.signup(dto);
   }
+  @Post('logout')
+  async logOut(@Req() req) {
+    console.log(req.user);
+    
+    };
+  
 
   @HttpCode(HttpStatus.OK)
   @Post('check-email')

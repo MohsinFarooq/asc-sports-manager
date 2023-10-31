@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs';
 
 export interface LoginResponse {
   id: string;
@@ -42,11 +43,11 @@ export class AuthService {
   logout(body: { id: string }) {
     return this.http.post(`${this.baseUrl}/auth/logout`, body, {
       headers: {
-        authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+        authorization: 'Bearer' + localStorage.getItem('accessToken'),
       },
     });
   }
-
+  
   isAuthenticated(body: { id: string }, accessToken: string) {
     return this.http.post<boolean>(`${this.baseUrl}/auth/authenticated`, body, {
       headers: { authorization: 'Bearer ' + accessToken },

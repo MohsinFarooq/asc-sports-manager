@@ -6,3 +6,32 @@
     <button class="btn btn-light btn-outline-secondary" (click)="logout()">Logout</button>
   </div>
 </nav>
+<div class="main">
+<div class="maintext"></div>
+<div class="card text-center">
+  <div class="card-header">
+    Events!
+  </div>
+  <div class="card">
+    <div class="container">
+    <div class="card text-center" *ngIf="events && events.length > 0">
+      <ul>
+   <li *ngFor="let event of events"><div class="card-header">
+    {{ event.title }}
+    </div>
+  <div class="card-body">
+    
+    <p class="card-text">{{ event.description }}</p>
+    <a href="#" class="btn btn-primary">REGISTER</a>
+  </div>
+  <div class="card-footer text-muted">
+    Last Date: {{ event.last_date}}
+  </div>
+</li> 
+</ul>
+</div>
+</div>
+</div>
+ 
+</div>
+</div>

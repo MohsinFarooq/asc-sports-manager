@@ -1,9 +1,10 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {FormControl, FormGroup, ValidatorFn, Validators} from '@angular/forms';
 import { passwordMatchValidator } from '../../password-match.validator';
 import { UniqueEmailValidator } from '../../unique-email.validator';
 import { AuthService } from '../../auth.service';
 import {phoneNumberValidator} from "../../phoneNumber.validator";
+import {debounceTime, distinctUntilChanged} from "rxjs";
 
 @Component({
   selector: 'app-signup',
@@ -19,6 +20,7 @@ export class SignupComponent {
     private authService: AuthService,
     emailUnique: UniqueEmailValidator,
   ) {
+
     this.signupForm = new FormGroup(
       {
         email: new FormControl(
@@ -47,6 +49,11 @@ export class SignupComponent {
       },
       { validators: passwordMatchValidator() },
     );
+    this.signupForm?.get('password')?.valueChanges
+      .pipe(debounceTime(500), distinctUntilChanged())
+      .subscribe(() => {
+        this.signupForm?.get('confirmPassword')?.updateValueAndValidity();
+      });
   }
 
   pre(): void {
@@ -61,7 +68,6 @@ export class SignupComponent {
         },
       );
       if (this.areValidFields(['email', 'password', 'confirmPassword'])) {
-        console.log(this.areValidFields);
         this.current++;
       }
     } else if (
@@ -98,6 +104,17 @@ export class SignupComponent {
 
   areValidFields = (controls: string[]): boolean => {
     const validated = controls.every((control) => this.signupForm.controls[control].valid);
+
+    if (validated) {
+      const password = this.signupForm?.get('password')?.value;
+      const confirmPassword = this.signupForm?.get('confirmPassword')?.value;
+
+      if (password !== confirmPassword) {
+        this.signupForm.get('confirmPassword')?.setErrors({ mismatch: true });
+        return false;
+      }
+    }
+
     return validated;
   };
 

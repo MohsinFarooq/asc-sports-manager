@@ -61,6 +61,7 @@ export class SignupComponent {
         },
       );
       if (this.areValidFields(['email', 'password', 'confirmPassword'])) {
+        console.log(this.areValidFields);
         this.current++;
       }
     } else if (
@@ -96,7 +97,8 @@ export class SignupComponent {
   }
 
   areValidFields = (controls: string[]): boolean => {
-    return controls.every((control) => this.signupForm.controls[control].valid);
+    const validated = controls.every((control) => this.signupForm.controls[control].valid);
+    return validated;
   };
 
   numberInputChange(event: Event, length: number) {

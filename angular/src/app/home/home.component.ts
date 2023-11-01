@@ -1,9 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
-
 import { StudentuserService } from '../studentuser.service';
-
 
 @Component({
   selector: 'app-home',
@@ -11,23 +9,22 @@ import { StudentuserService } from '../studentuser.service';
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent {
-  
-
   constructor(
     private authService: AuthService,
     private router: Router,
     private userService: StudentuserService,
   ) {}
-  openPopup(event: Event  | undefined) {
+
+  openPopup(event: Event | undefined) {
     if (event) {
-      event.preventDefault(); // Prevent the default form submission
-      this.router.navigate(['/popup']); // Navigate to the new page
+      event.preventDefault();
+      this.router.navigate(['/popup']);
     }
   }
   openNewPageClick() {
-    this.openPopup(event); // Call your original function with the event argument
+    this.openPopup(event);
   }
-  
+
   logout() {
     const id = localStorage.getItem('userId');
     if (id) {
@@ -39,13 +36,9 @@ export class HomeComponent {
           this.router.navigate(['/auth']);
         },
         (err) => {
-           
           console.log(err);
         },
       );
     }
   }
- 
- 
-  
 }

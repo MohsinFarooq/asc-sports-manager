@@ -1,31 +1,20 @@
-<div class="main">
-    <div class="maintext"></div>
-    <div class="card text-center">
-      <div class="card-header1">
-        Events!
-        
-      </div>
-      <div class="card">
-        <div class="container">
-          <div class="card text-center" *ngIf="events && events.length > 0">
-            <ul>
-              <li *ngFor="let event of events">
-                <div class="card-header">
-                  {{ event.title }}
-                </div>
-                <div class="card-body">
-
-                  <p class="card-text">{{ event.description }}</p>
-                  <a href="#" class="btn btn-primary">REGISTER</a>
-                </div>
-                <div class="card-footer text-muted">
-                  Last Date: {{ event.last_date}}
-                </div>
-              </li>
-            </ul>
-          </div>
+<div class="card-header">
+  <a href=""><i class="fa-solid fa-arrow-left fa-2xs"></i></a>
+  Events
+</div>
+<div *ngIf="events && events.length > 0">
+  <ul class="d-flex justify-content-center align-items-center flex-wrap py-3">
+    <li *ngFor="let event of events" class="mx-3">
+      <div class="card" style="width: 40rem">
+        <div class="card-body">
+          <h3 class="card-title">{{ event.title }}</h3>
+          <p class="card-text">
+            {{ event.description }}
+          </p>
+          <p>Last Date: {{ event.last_date }}</p>
+          <a href="#" class="btn btn-primary">Register</a>
         </div>
       </div>
-
-    </div>
-  </div>
+    </li>
+  </ul>
+</div>

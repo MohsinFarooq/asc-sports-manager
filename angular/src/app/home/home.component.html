@@ -1,28 +1,24 @@
-<nav class="navbar navbar-light bg-light">
- 
-</nav>
-
-<body id="body-pd">
-  <header class="header" id="header">
-    
- 
-  </header>
-  <div class="l-navbar" id="nav-bar">
-    <nav class="nav">
-      <div> <a href="#" class="nav_logo"> <i class='bx bx-layer nav_logo-icon'></i> <span
-            class="nav_logo-name"><a routerLink="/" class="navbar-brand logo d-flex flex-column">
-              <span class="fs-4">ASC Sports Manager</span>
-            </a></span> </a>
-        <div class="nav_list"> <a href="#" class="nav_link active"> <i class='bx bx-grid-alt nav_icon'></i> <span
-              class="nav_name">Dashboard</span> </a> <a href="#" class="nav_link"> <i class='bx bx-user nav_icon'></i>
-            <span class="nav_name"(click)="openNewPageClick()">Events</span> </a>    </div>
-      </div> <a href="#" class="nav_link"> <i class='bx bx-log-out nav_icon'></i> <span class="nav_name" (click)="logout()">SignOut</span>
-      </a>
-    </nav>
-  </div>
-  <!--Container Main start-->
-  <div class="height-100 bg-light">
-    <h4> 
-    </h4>
-  </div>
- 
+<app-nav-bar></app-nav-bar>
+<nz-layout class="layout">
+  <nz-sider nzCollapsible nzBreakpoint="lg" [nzCollapsedWidth]="0">
+    <div class="logo"></div>
+    <ul nz-menu nzTheme="dark" nzMode="inline">
+      <li nz-menu-item>
+        <span>
+          <i class="fa-solid fa-user"></i>
+        </span>
+        <span>Profile</span>
+      </li>
+      <li nz-menu-item>
+        <span><i class="fa-solid fa-calendar-days"></i></span>
+        <span (click)="openNewPageClick()">Events</span>
+      </li>
+      <li nz-menu-item>
+        <span>
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </span>
+        <span (click)="logout()">Log Out</span>
+      </li>
+    </ul>
+  </nz-sider>
+</nz-layout>

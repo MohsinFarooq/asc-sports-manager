@@ -1,0 +1,8 @@
+{
+  "name": "asc-sports-manager",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/MohsinFarooq/asc-sports-manager.git",
+  "author": "dartabish <dartabish01@gmail.com>",
+  "license": "MIT"
+}

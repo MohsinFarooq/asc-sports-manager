@@ -236,17 +236,18 @@
                   </select>
                 </div>
                 <div class="mb-3">
-                  <label class="col-form-label-sm" for="mobile-number"
-                    >Contact number</label
-                  >
+                  <label class="col-form-label-sm" for="mobile-number">Contact number</label>
                   <input
                     type="text"
                     id="mobile-number"
                     class="form-control form-control-sm"
                     formControlName="mobileNumber"
-                    (input)="numberInputChange($event, 10)"
                   />
+                  <div class="validation_text text-danger" style="bottom: 3.8rem" *ngIf="signupForm.get('mobileNumber')?.hasError('invalidPhoneNumber') && signupForm.get('mobileNumber')?.dirty">
+                    Please enter a 10-digit phone number.
+                  </div>
                 </div>
+
                 <div class="mb-3">
                   <label class="col-form-label-sm" for="address"
                     >Home Address</label

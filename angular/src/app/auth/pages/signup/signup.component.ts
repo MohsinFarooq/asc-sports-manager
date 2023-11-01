@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { passwordMatchValidator } from '../../password-match.validator';
 import { UniqueEmailValidator } from '../../unique-email.validator';
 import { AuthService } from '../../auth.service';
+import {phoneNumberValidator} from "../../phoneNumber.validator";
 
 @Component({
   selector: 'app-signup',
@@ -41,7 +42,7 @@ export class SignupComponent {
         fullName: new FormControl('', [Validators.required]),
         parentage: new FormControl('', [Validators.required]),
         gender: new FormControl('', [Validators.required]),
-        mobileNumber: new FormControl('', [Validators.required]),
+        mobileNumber: new FormControl('', [Validators.required, phoneNumberValidator()]),
         address: new FormControl('', [Validators.required]),
       },
       { validators: passwordMatchValidator() },

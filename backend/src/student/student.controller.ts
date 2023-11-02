@@ -1,10 +1,13 @@
-import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
+/* eslint-disable prettier/prettier */
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { StudentService } from './student.service';
 import { HandleRequestDto } from '../dto';
+import { Student } from '@prisma/client';
 
 @Controller('student')
 export class StudentController {
   constructor(private service: StudentService) {}
+  
 
   @Post()
   handleRequest(@Body() dto: HandleRequestDto) {
@@ -15,14 +18,21 @@ export class StudentController {
   getStudents() {
     return this.service.getStudents();
   }
+  @Get('requests')
+  getRequests() {
+    return this.service.getRequests();
+  }
+  @Get(':email')
+  async findOne(@Param('email') email: string): Promise<Student | null> {
+    return this.service.findOneByid(email);
+  }
 
   @Delete()
   deleteStudent(@Body('email') email: string) {
     return this.service.deleteStudent(email);
   }
 
-  @Get('requests')
-  getRequests() {
-    return this.service.getRequests();
-  }
+ 
+
+  
 }

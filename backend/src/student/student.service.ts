@@ -1,6 +1,8 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { HandleRequestDto } from '../dto';
+import { Student } from '@prisma/client';
 
 @Injectable()
 export class StudentService {
@@ -37,7 +39,12 @@ export class StudentService {
       await this.prisma.request.delete({ where: { email: dto.email } });
     }
   }
-
+  async findOneByid(email: string): Promise<Student | null> {
+    
+    return this.prisma.student.findUnique({
+      where: {email:email }
+    });
+  }
   async getStudents() {
     return this.prisma.student.findMany({
       select: {

@@ -24,6 +24,12 @@ export class HomeComponent {
   openNewPageClick() {
     this.openPopup(event);
   }
+  
+  openNewuser(){
+    const useremail = localStorage.getItem('email');
+    console.log(useremail);
+    this.router.navigate(['/userprofile']);
+  }
 
   logout() {
     const id = localStorage.getItem('userId');

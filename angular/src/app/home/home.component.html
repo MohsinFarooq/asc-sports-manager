@@ -3,11 +3,11 @@
   <nz-sider nzCollapsible nzBreakpoint="lg" [nzCollapsedWidth]="0">
     <div class="logo"></div>
     <ul nz-menu nzTheme="dark" nzMode="inline">
-      <li nz-menu-item>
+      <li nz-menu-item (click)="openNewuser()">
         <span>
           <i class="fa-solid fa-user"></i>
         </span>
-        <span>Profile</span>
+        <span >Profile</span>
       </li>
       <li nz-menu-item>
         <span><i class="fa-solid fa-calendar-days"></i></span>

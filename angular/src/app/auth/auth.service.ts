@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
 export interface LoginResponse {
   id: string;
   accessToken: string;
   refreshToken: string;
+  email: string;
 }
 
 export interface SignupRequestBody {
@@ -33,7 +34,12 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   login(body: { email: string; password: string }) {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/auth`, body);
+    return this.http.post<LoginResponse>(`${this.baseUrl}/auth`, body).pipe(
+      tap((response: LoginResponse) => {
+        
+        localStorage.setItem('userEmail', body.email);
+      })
+    );;
   }
 
   signup(body: SignupRequestBody) {
@@ -57,4 +63,5 @@ export class AuthService {
   checkEmailUnique(body: { email: string }) {
     return this.http.post<boolean>(`${this.baseUrl}/auth/check-email`, body);
   }
+  
 }

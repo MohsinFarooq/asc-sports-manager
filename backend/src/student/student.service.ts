@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { HandleRequestDto } from '../dto';
 import { Student } from '@prisma/client';
+import { UpdateProfileDto } from 'src/dto/updateProfileData.dto';
 
 @Injectable()
 export class StudentService {
@@ -40,9 +41,8 @@ export class StudentService {
     }
   }
   async findOneByid(email: string): Promise<Student | null> {
-    
     return this.prisma.student.findUnique({
-      where: {email:email }
+      where: { email: email },
     });
   }
   async getStudents() {
@@ -89,5 +89,21 @@ export class StudentService {
         address: true,
       },
     });
+  }
+
+  async updateProfileData(dto: UpdateProfileDto) {
+    const request = await this.prisma.student.findUnique({
+      where: { email: dto.email },
+    });
+    if (request) {
+      await this.prisma.student.update({
+        where: { email: dto.email },
+        data: {
+          email: dto.email,
+          address: dto.address,
+          mobile_number: dto.mobile,
+        },
+      });
+    }
   }
 }

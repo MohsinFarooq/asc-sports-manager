@@ -8,42 +8,36 @@
       <div class="col-lg-4">
         <div class="card shadow-sm">
           <div class="card-header bg-transparent text-center">
-           
-            <h3><i class="fa fa-user" aria-hidden="true"></i> {{users.full_name}}</h3>
+
+            <h3> {{users.full_name}}</h3>
             <hr>
+            <img [src]="getImageForUser()">
           </div>
           <div class="card-body">
-            
-            <p class="mb-0"><strong class="pr-1">ADDRESS: </strong>{{users.address}}</p>
-            <hr>
-            <p class="mb-0"><strong class="pr-1">COURSE: </strong>{{users.course}}</p>
-            <hr>
-            <p class="mb-0"><strong class="pr-1">PH. NUMBER: </strong>{{users.mobile_number}}</p>
-            <hr>
-            
+
           </div>
         </div>
       </div>
       <div class="col-lg-8">
         <div class="card shadow-sm">
           <div class="card-header bg-transparent border-0">
-            <h3 class="mb-0"><i class="far fa-clone pr-1"></i>ACADEMIC DETAILS:</h3>
+            <h3 class="mb-0"><i class="fa-solid fa-book-open mx-4"></i>Academic Details</h3>
           </div>
           <div class="card-body pt-0">
             <table class="table table-bordered">
               <tr>
-                <th width="30%">CU REGESTRATION NUMBER</th>
+                <th width="30%">CU Registration Number</th>
                 <td width="2%">:</td>
                 <td>{{users.cus_reg}}</td>
               </tr>
               <tr>
-                <th width="30%">BATCH</th>
+                <th width="30%">Batch</th>
                 <td width="2%">:</td>
                 <td>{{users.batch}}</td>
               </tr>
-              
+
               <tr>
-                <th width="30%">ROLL_NO</th>
+                <th width="30%">Roll No</th>
                 <td width="2%">:</td>
                 <td>{{users.roll_number}}</td>
               </tr>
@@ -52,23 +46,28 @@
                 <td width="2%">:</td>
                 <td>{{users.dob}}</td>
               </tr>
+              <tr>
+                <th width="30%">Course</th>
+                <td width="2%">:</td>
+                <td>{{users.course}}</td>
+              </tr>
             </table>
           </div>
         </div>
           <div style="height: 26px"></div>
         <div class="card shadow-sm">
           <div class="card-header bg-transparent border-0">
-            <h3 class="mb-0"><i class="far fa-clone pr-1"></i>PERSONAL DETAILS:</h3>
+            <h3 class="mb-0"><i class="fa-solid fa-user mx-4"></i>Personal Details</h3>
           </div>
           <div class="card-body pt-0">
             <table class="table table-bordered">
               <tr>
-                <th width="30%">PARENTAGE</th>
+                <th width="30%">Parentage</th>
                 <td width="2%">:</td>
                 <td>{{users.parentage}}</td>
               </tr>
               <tr>
-                <th width="30%">EMAIL</th>
+                <th width="30%">Email</th>
                 <td width="2%">:</td>
                 <td>{{users.email}}</td>
               </tr>
@@ -77,11 +76,21 @@
                 <td width="2%">:</td>
                 <td>{{users.gender}}</td>
               </tr>
-             
+              <tr>
+                <th width="30%">Address</th>
+                <td width="2%">:</td>
+                <td>{{users.address}}</td>
+              </tr>
+              <tr>
+                <th width="30%">Phone Number</th>
+                <td width="2%">:</td>
+                <td>{{users.mobile_number}}</td>
+              </tr>
+
             </table>
           </div>
         </div>
-          
+
         </div>
       </div>
     </div>

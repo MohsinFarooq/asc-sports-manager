@@ -43,22 +43,22 @@ model Student {
 }
 
 model Request {
-  id            Int      @id @default(autoincrement())
-  email         String   @unique
+  id            Int          @id @default(autoincrement())
+  email         String       @unique
   hash          String
   full_name     String
   parentage     String
   gender        Gender
   mobile_number String
   address       String
-  cus_reg       String
+  cus_reg       String       @unique
   roll_number   String
   course        String
   dob           String
   batch         Int
-  created_at    DateTime @default(now())
-  updated_at    DateTime @updatedAt
-  dummy_data    dummy_data?
+  created_at    DateTime     @default(now())
+  updated_at    DateTime     @updatedAt
+  dummy_data    dummy_data[]
 
   @@map("requests")
 }
@@ -129,11 +129,14 @@ model Participant {
 }
 
 model dummy_data {
-  cus_reg   String @db.VarChar(255) @unique
-  id        Int    @id@default(autoincrement())
+  cus_reg   String @db.VarChar(225)
+  id        Int    @id @default(autoincrement())
   full_name String @db.VarChar(225)
   batch     Int
-  Request   Request @relation(fields:[cus_reg], references:[id])
+
+  reg_field Request @relation(fields: [cus_reg], references: [cus_reg])
+
+  @@map("dummy_data")
 }
 
 enum Gender {

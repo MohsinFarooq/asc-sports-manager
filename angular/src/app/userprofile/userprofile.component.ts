@@ -15,4 +15,8 @@ export class UserprofileComponent {
       this.users = user;
     });
   }
+
+  getImageForUser(): string {
+    return this.users.gender === 'male' ? 'assets/images/male.svg' : 'assets/images/female.svg';
+  }
 }

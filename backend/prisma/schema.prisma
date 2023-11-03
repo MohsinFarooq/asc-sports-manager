@@ -105,7 +105,7 @@ model ExpensesEntry {
 
 model Event {
   id           Int           @id @default(autoincrement())
-  title        String
+  title        String        @unique
   description  String        @db.Text
   last_date    String
   created_at   DateTime      @default(now())
@@ -119,6 +119,10 @@ model Participant {
   id         Int      @id @default(autoincrement())
   event_id   Int
   student_id Int      @unique
+  dob       String   
+  sport      String
+  position   String
+  age       Int
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   event      Event    @relation(fields: [event_id], references: [id])

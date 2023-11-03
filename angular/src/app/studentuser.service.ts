@@ -14,9 +14,13 @@ export class StudentuserService {
   getEvents(): Observable<any> {
     return this.http.get(`${this.apiUrl}/event`);
   }
-  getuser():Observable<any> {
+  getuser(): Observable<any> {
     const userEmail = localStorage.getItem('userEmail');
-    
+
     return this.http.get(`${this.apiUrl}/student/${userEmail}`);
+  }
+  postUser(email: string, address: string, mobile: string): Observable<any> {
+    const data = { email, address, mobile };
+    return this.http.post(`${this.apiUrl}/student`, data);
   }
 }

@@ -1,88 +1,144 @@
 <div class="card-header">
   <a href=""><i class="fa-solid fa-arrow-left fa-2xs"></i></a>
-  Userprofile
+  User Profile
 </div>
-<div class="student-profile py-4" *ngIf="users">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-4">
-        <div class="card shadow-sm">
-          <div class="card-header bg-transparent text-center">
-           
-            <h3><i class="fa fa-user" aria-hidden="true"></i> {{users.full_name}}</h3>
-            <hr>
-          </div>
-          <div class="card-body">
-            
-            <p class="mb-0"><strong class="pr-1">ADDRESS: </strong>{{users.address}}</p>
-            <hr>
-            <p class="mb-0"><strong class="pr-1">COURSE: </strong>{{users.course}}</p>
-            <hr>
-            <p class="mb-0"><strong class="pr-1">PH. NUMBER: </strong>{{users.mobile_number}}</p>
-            <hr>
-            
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-8">
-        <div class="card shadow-sm">
-          <div class="card-header bg-transparent border-0">
-            <h3 class="mb-0"><i class="far fa-clone pr-1"></i>ACADEMIC DETAILS:</h3>
-          </div>
-          <div class="card-body pt-0">
-            <table class="table table-bordered">
-              <tr>
-                <th width="30%">CU REGESTRATION NUMBER</th>
-                <td width="2%">:</td>
-                <td>{{users.cus_reg}}</td>
-              </tr>
-              <tr>
-                <th width="30%">BATCH</th>
-                <td width="2%">:</td>
-                <td>{{users.batch}}</td>
-              </tr>
-              
-              <tr>
-                <th width="30%">ROLL_NO</th>
-                <td width="2%">:</td>
-                <td>{{users.roll_number}}</td>
-              </tr>
-              <tr>
-                <th width="30%">DOB</th>
-                <td width="2%">:</td>
-                <td>{{users.dob}}</td>
-              </tr>
-            </table>
+<div class="student-profile py-2" *ngIf="users">
+  <form [formGroup]="updateForm">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="card shadow-sm">
+            <div class="card-header bg-transparent text-center">
+              <h3>{{ users.full_name }}</h3>
+              <hr />
+              <img [src]="getImageForUser()" />
+            </div>
+            <div class="card-body d-flex justify-content-center">
+              <button
+                *ngIf="!editProfile"
+                type="button"
+                class="btn btn-primary"
+                (click)="enableEditProfile()"
+              >
+                Edit Profile
+              </button>
+              <button
+                *ngIf="editProfile"
+                type="button"
+                class="btn btn-primary mx-4 px-3"
+                (click)="updateUserData()"
+              >
+                Save
+              </button>
+              <button
+                *ngIf="editProfile"
+                type="button"
+                class="btn btn-primary"
+                (click)="enableEditProfile()"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
-          <div style="height: 26px"></div>
-        <div class="card shadow-sm">
-          <div class="card-header bg-transparent border-0">
-            <h3 class="mb-0"><i class="far fa-clone pr-1"></i>PERSONAL DETAILS:</h3>
+        <div class="col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-header bg-transparent border-0">
+              <h3 class="mb-0">
+                <i class="fa-solid fa-book-open mx-4"></i>Academic Details
+              </h3>
+            </div>
+            <div class="card-body pt-0">
+              <table class="table table-bordered">
+                <tr>
+                  <th width="30%">CUS Registration Number</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.cus_reg }}</td>
+                </tr>
+                <tr>
+                  <th width="30%">Batch</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.batch }}</td>
+                </tr>
+
+                <tr>
+                  <th width="30%">Roll No</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.roll_number }}</td>
+                </tr>
+                <tr>
+                  <th width="30%">DOB</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.dob }}</td>
+                </tr>
+                <tr>
+                  <th width="30%">Course</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.course }}</td>
+                </tr>
+              </table>
+            </div>
           </div>
-          <div class="card-body pt-0">
-            <table class="table table-bordered">
-              <tr>
-                <th width="30%">PARENTAGE</th>
-                <td width="2%">:</td>
-                <td>{{users.parentage}}</td>
-              </tr>
-              <tr>
-                <th width="30%">EMAIL</th>
-                <td width="2%">:</td>
-                <td>{{users.email}}</td>
-              </tr>
-              <tr>
-                <th width="30%">Gender</th>
-                <td width="2%">:</td>
-                <td>{{users.gender}}</td>
-              </tr>
-             
-            </table>
+          <div class="card shadow-sm">
+            <div class="card-header bg-transparent border-0">
+              <h3 class="mb-0">
+                <i class="fa-solid fa-user mx-4"></i>Personal Details
+              </h3>
+            </div>
+            <div class="card-body pt-0">
+              <table class="table table-bordered">
+                <tr>
+                  <th width="30%">Parentage</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.parentage }}</td>
+                </tr>
+                <tr>
+                  <th width="30%">Email</th>
+                  <td width="2%">:</td>
+                  <td *ngIf="!editProfile">{{ users.email }}</td>
+                  <td *ngIf="editProfile">
+                    <input
+                      type="text"
+                      class="form-control border"
+                      formControlName="email"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <th width="30%">Gender</th>
+                  <td width="2%">:</td>
+                  <td>{{ users.gender }}</td>
+                </tr>
+                <tr>
+                  <th width="30%">Address</th>
+                  <td width="2%">:</td>
+                  <td *ngIf="!editProfile">{{ users.address }}</td>
+                  <td *ngIf="editProfile">
+                    <input
+                      type="text"
+                      class="form-control border"
+                      formControlName="address"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th width="30%">Phone Number</th>
+                  <td width="2%">:</td>
+                  <td *ngIf="!editProfile">{{ users.mobile_number }}</td>
+                  <td *ngIf="editProfile">
+                    <input
+                      type="number"
+                      class="form-control border"
+                      formControlName="mobile"
+                    />
+                  </td>
+                </tr>
+              </table>
+            </div>
           </div>
-        </div>
-          
         </div>
       </div>
     </div>
-  </div>
+  </form>
+</div>

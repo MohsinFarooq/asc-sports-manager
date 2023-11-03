@@ -10,6 +10,7 @@ import { StudentModule } from './student/student.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { ExpenseModule } from './expense/expense.module';
 import { EventModule } from './event/event.module';
+import { ValidateRequestModule } from './validate-request/validate-request.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { EventModule } from './event/event.module';
     InventoryModule,
     ExpenseModule,
     EventModule,
+    ValidateRequestModule,
   ],
   controllers: [AppController],
   providers: [AppService],

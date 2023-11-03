@@ -1,30 +1,38 @@
 @import "../../assets/styles/colors.scss";
 @import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
 .card-header {
-    font-family: "Solitreo", cursive;
-    color: $deep-cerulean-900;
-    font-weight: 1000;
-    font-size: 3rem;
-    padding-left: 3rem;
-    padding-top: 1rem;
-  }
-  .student-profile .card {
-    border-radius: 10px;
+  font-family: "Solitreo", cursive;
+  color: $deep-cerulean-900;
+  font-weight: 1000;
+  font-size: 3rem;
+  padding-left: 1rem;
+  padding-top: 1rem;
+}
+.student-profile .card {
+  border-radius: 10px;
 }
 .student-profile .card .card-header .profile_img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    margin: 10px auto;
-    border: 10px solid #ccc;
-    border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin: 10px auto;
+  border: 10px solid #ccc;
+  border-radius: 50%;
 }
 .student-profile .table th,
 .student-profile .table td {
-    font-size: 14px;
-    padding: 5px 10px;
-    color: #000;
+  font-size: 14px;
+  padding: 5px 10px;
+  color: #000;
 }
 .card {
-    margin-top: 2rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  background-color: #0ab6ed;
+}
+
+.border {
+  border: 1px solid #ddd !important;
 }

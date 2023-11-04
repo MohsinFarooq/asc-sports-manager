@@ -9,9 +9,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PopupComponent } from './popup/popup.component';
 import { UserprofileComponent } from './userprofile/userprofile.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { EventRegFormComponent } from './event-reg-form/event-reg-form.component';
 
 @NgModule({
-  declarations: [AppComponent, PopupComponent, UserprofileComponent],
+  declarations: [AppComponent, PopupComponent, UserprofileComponent, EventRegFormComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

@@ -4,7 +4,7 @@
 </div>
 <div *ngIf="events && events.length > 0">
   <ul class="d-flex justify-content-center align-items-center flex-wrap py-3">
-    <li *ngFor="let event of events" class="mx-3">
+    <li *ngFor="let event of events; let i = index" class="mx-3">
       <div class="card" style="width: 40rem">
         <div class="card-body">
           <h3 class="card-title">{{ event.title }}</h3>
@@ -12,7 +12,14 @@
             {{ event.description }}
           </p>
           <p>Last Date: {{ event.last_date }}</p>
-          <a href="#" class="btn btn-primary">Register</a>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="toggleEventRegForm(i)"
+          >
+            Register
+          </button>
+          <app-event-reg-form *ngIf="showEventRegForm[i]"> </app-event-reg-form>
         </div>
       </div>
     </li>

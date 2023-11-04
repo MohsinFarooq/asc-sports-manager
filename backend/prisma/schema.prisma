@@ -122,16 +122,16 @@ model Participant {
   user_id    Int
   event      Event   @relation(fields: [event_id], references: [id])
   student    Student @relation(fields: [user_id], references: [id])
-   dob        String
-  sport      String
+
+  
   position   String
-  age        Int
+  agegroup   Int
+  hasplayed   Boolean
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   
-@@unique([event_id, user_id])
- 
-  @@map("participants")
+ @@unique([event_id, user_id])
+ @@map("participants")
 }
 
 model dummy_data {

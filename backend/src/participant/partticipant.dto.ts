@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier */
 
-import { IsString, IsInt, IsNotEmpty } from 'class-validator';
+import { IsString, IsInt, IsNotEmpty, IsBoolean } from 'class-validator';
 
 export class ParticipantDto {
   @IsNotEmpty()
@@ -16,16 +16,15 @@ export class ParticipantDto {
   @IsNotEmpty()
   @IsString()
   fullname:string;
-
-
   @IsNotEmpty()
-  @IsString()
-  dob: string;
+  @IsBoolean()
+  hasplayed:boolean;
 
 
-  @IsNotEmpty()
-  @IsString()
-  sport: string;
+
+
+
+ 
 
 
   @IsNotEmpty()
@@ -35,6 +34,6 @@ export class ParticipantDto {
   
   @IsNotEmpty()
   @IsInt()
-  age: number;
+  agegroup: number;
   
 }

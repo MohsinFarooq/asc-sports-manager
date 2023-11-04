@@ -29,11 +29,11 @@ export class ParticipantService {
      
         event: {connect: { id:eventId } },
         student: { connect: { id:userId } },
-        dob: dto.dob,
-        sport: dto.sport,
+   
         position: dto.position,
-        age: dto.age,
-        fullname:dto.fullname
+        agegroup: dto.agegroup,
+        fullname:dto.fullname,
+        hasplayed:dto.hasplayed
       
       },
     });

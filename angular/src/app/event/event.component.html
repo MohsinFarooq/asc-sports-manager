@@ -2,6 +2,12 @@
   <a href=""><i class="fa-solid fa-arrow-left fa-2xs"></i></a>
   Events
 </div>
+<div *ngIf="events.length === 0" class="no-event">
+  <nz-empty
+    [nzNotFoundImage]="'../../../assets/images/calendar.png'"
+  ></nz-empty>
+</div>
+
 <div *ngIf="events && events.length > 0">
   <ul class="d-flex justify-content-center align-items-center flex-wrap py-3">
     <li *ngFor="let event of events; let i = index" class="mx-3">
@@ -24,4 +30,7 @@
       </div>
     </li>
   </ul>
+
 </div>
+
+

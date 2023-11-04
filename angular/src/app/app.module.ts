@@ -10,6 +10,7 @@ import { EventComponent } from './event/event.component';
 import { UserprofileComponent } from './userprofile/userprofile.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EventRegFormComponent } from './event-reg-form/event-reg-form.component';
+import {NzEmptyModule} from "ng-zorro-antd/empty";
 
 @NgModule({
   declarations: [
@@ -18,13 +19,14 @@ import { EventRegFormComponent } from './event-reg-form/event-reg-form.component
     UserprofileComponent,
     EventRegFormComponent,
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    BrowserAnimationsModule,
-    ReactiveFormsModule,
-  ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        BrowserAnimationsModule,
+        ReactiveFormsModule,
+        NzEmptyModule,
+    ],
   providers: [{ provide: NZ_I18N, useValue: en_US }],
   bootstrap: [AppComponent],
 })

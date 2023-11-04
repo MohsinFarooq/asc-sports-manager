@@ -20,3 +20,12 @@ li {
 i {
   cursor: pointer;
 }
+
+.no-event {
+  display: flex;
+  justify-content: center;
+  height: 75vh;
+  flex-direction: column;
+}
+.ant-empty-image {
+}

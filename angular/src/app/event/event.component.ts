@@ -3,11 +3,11 @@ import { StudentuserService } from '../studentuser.service';
 import { EventRegFormComponent } from '../event-reg-form/event-reg-form.component';
 
 @Component({
-  selector: 'app-popup',
-  templateUrl: './popup.component.html',
-  styleUrls: ['./popup.component.scss'],
+  selector: 'app-event',
+  templateUrl: './event.component.html',
+  styleUrls: ['./event.component.scss'],
 })
-export class PopupComponent {
+export class EventComponent {
   events: any;
   constructor(private userService: StudentuserService) {}
   ngOnInit(): void {

@@ -6,13 +6,18 @@ import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { en_US, NZ_I18N } from 'ng-zorro-antd/i18n';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { PopupComponent } from './popup/popup.component';
+import { EventComponent } from './event/event.component';
 import { UserprofileComponent } from './userprofile/userprofile.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EventRegFormComponent } from './event-reg-form/event-reg-form.component';
 
 @NgModule({
-  declarations: [AppComponent, PopupComponent, UserprofileComponent, EventRegFormComponent],
+  declarations: [
+    AppComponent,
+    EventComponent,
+    UserprofileComponent,
+    EventRegFormComponent,
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,

@@ -18,14 +18,14 @@ export class HomeComponent {
   openPopup(event: Event | undefined) {
     if (event) {
       event.preventDefault();
-      this.router.navigate(['/popup']);
+      this.router.navigate(['/event']);
     }
   }
   openNewPageClick() {
     this.openPopup(event);
   }
-  
-  openNewuser(){
+
+  openNewuser() {
     const useremail = localStorage.getItem('email');
     console.log(useremail);
     this.router.navigate(['/userprofile']);

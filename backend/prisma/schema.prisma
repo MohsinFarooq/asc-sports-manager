@@ -21,8 +21,8 @@ model User {
 }
 
 model Student {
-  id            Int          @id @default(autoincrement())
-  email         String       @unique
+  id            Int           @id @default(autoincrement())
+  email         String        @unique
   full_name     String
   parentage     String
   gender        Gender
@@ -33,11 +33,11 @@ model Student {
   course        String
   dob           String
   batch         Int
-  user_id       Int          @unique
-  created_at    DateTime     @default(now())
-  updated_at    DateTime     @updatedAt
-  Participant   Participant?
-  user          User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id       Int           @unique
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @updatedAt
+  participants  Participant[]
+  user          User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@map("students")
 }
@@ -104,12 +104,12 @@ model ExpensesEntry {
 }
 
 model Event {
-  id           Int           @id @default(autoincrement())
-  title        String        @unique
-  description  String        @db.Text
+  id           Int          @id @default(autoincrement())
+  title        String       @unique
+  description  String       @db.Text
   last_date    String
-  created_at   DateTime      @default(now())
-  updated_at   DateTime      @updatedAt
+  created_at   DateTime     @default(now())
+  updated_at   DateTime     @updatedAt
   participants Participant[]
 
   @@map("events")
@@ -117,29 +117,31 @@ model Event {
 
 model Participant {
   id         Int      @id @default(autoincrement())
-  event_id   Int
-  student_id Int      @unique
-  dob       String   
+  fullname   String
+  event_id   Int      
+  user_id    Int
+  event      Event   @relation(fields: [event_id], references: [id])
+  student    Student @relation(fields: [user_id], references: [id])
+   dob        String
   sport      String
   position   String
-  age       Int
+  age        Int
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  event      Event    @relation(fields: [event_id], references: [id])
-  student    Student  @relation(fields: [student_id], references: [id])
-
-  @@unique([event_id, student_id])
+  
+@@unique([event_id, user_id])
+ 
   @@map("participants")
 }
 
 model dummy_data {
-  cus_reg   String @db.VarChar(225)
-  id        Int    @id @default(autoincrement())
-  full_name String @db.VarChar(225)
+  cus_reg   String  @db.VarChar(225)
+  id        Int     @id @default(autoincrement())
+  full_name String  @db.VarChar(225)
   batch     Int
-
   reg_field Request @relation(fields: [cus_reg], references: [cus_reg])
 
+  @@index([cus_reg], map: "dummy_data_cus_reg_fkey")
   @@map("dummy_data")
 }
 

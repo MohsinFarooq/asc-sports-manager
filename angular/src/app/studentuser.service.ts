@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Component, OnInit } from '@angular/core';
-import { id_ID } from 'ng-zorro-antd/i18n';
 
 @Injectable({
   providedIn: 'root',

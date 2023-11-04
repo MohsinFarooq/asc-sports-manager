@@ -9,7 +9,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { EventComponent } from './event/event.component';
 import { UserprofileComponent } from './userprofile/userprofile.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { EventRegFormComponent } from './event-reg-form/event-reg-form.component';
+import { EventRegistrationComponent } from './event-reg-form/event-registration.component';
 import {NzEmptyModule} from "ng-zorro-antd/empty";
 
 @NgModule({
@@ -17,7 +17,7 @@ import {NzEmptyModule} from "ng-zorro-antd/empty";
     AppComponent,
     EventComponent,
     UserprofileComponent,
-    EventRegFormComponent,
+    EventRegistrationComponent,
   ],
     imports: [
         BrowserModule,

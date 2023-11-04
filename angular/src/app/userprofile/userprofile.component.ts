@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { StudentuserService } from '../studentuser.service';
-import { SharedModule } from '../shared/shared.module';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UniqueEmailValidator } from '../auth/unique-email.validator';

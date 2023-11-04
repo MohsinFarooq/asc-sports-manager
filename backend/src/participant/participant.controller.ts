@@ -1,8 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { Body, Controller, Post,Get, Param, BadRequestException } from '@nestjs/common';
-import { ParticipantDto } from './partticipant.dto';
+import { ParticipantDto } from '../dto/participant.dto';
 import { ParticipantService } from './participant.service';
-import { Participant } from '@prisma/client';
 
 @Controller('participants')
 export class ParticipantController {

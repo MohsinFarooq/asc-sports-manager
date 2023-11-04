@@ -1,8 +1,8 @@
 /* eslint-disable prettier/prettier */
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { ParticipantDto } from './partticipant.dto';
-import { Participant, Prisma } from '@prisma/client';
+import { ParticipantDto } from '../dto/participant.dto';
+import { Participant} from '@prisma/client';
 
 
 @Injectable()

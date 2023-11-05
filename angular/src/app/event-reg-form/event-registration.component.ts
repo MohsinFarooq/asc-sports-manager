@@ -10,7 +10,7 @@ import {EventParticipantService} from "./event-participant.service";
 export class EventRegistrationComponent {
   isOpen: boolean = true;
   participantForm: FormGroup;
-  
+
 
 
   constructor(
@@ -42,7 +42,7 @@ export class EventRegistrationComponent {
 
     const participantData = this.participantForm.value;
     const {fullname, agegroup, position, hasplayed} = participantData;
-    const hasPlayed = participantData.hasplayed === "Yes"; 
+    const hasPlayed = participantData.hasplayed === "Yes";
     const ageGroup = parseInt(participantData.agegroup, 10)
     this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed).subscribe(
       (response)=> {
@@ -57,6 +57,22 @@ export class EventRegistrationComponent {
 
       }
     )
+    this.isOpen = false;
+    this.displaySuccessAlert()
 
+  }
+
+  displaySuccessAlert() {
+
+    const alertPlaceholder = document.getElementById('successAlert');
+      const wrapper = document.createElement('div')
+      wrapper.innerHTML = [
+        `<div class="alert alert-${`success`} alert-dismissible" role="alert">`,
+        `   <div>Your registration is sucessful</div>`,
+        '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+        '</div>'
+      ].join('')
+
+      alertPlaceholder?.append(wrapper)
   }
 }

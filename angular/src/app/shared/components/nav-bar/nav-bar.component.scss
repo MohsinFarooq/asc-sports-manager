@@ -20,7 +20,7 @@
 
   .active {
     color: $deep-cerulean-700 !important;
-    text-decoration: underline;
+    text-decoration: none;
   }
 
   a {
@@ -28,7 +28,7 @@
 
     &:hover {
       color: $deep-cerulean-700 !important;
-      text-decoration: underline;
+      text-decoration: none;
     }
   }
 }

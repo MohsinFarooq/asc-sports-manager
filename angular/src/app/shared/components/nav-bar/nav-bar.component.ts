@@ -19,7 +19,9 @@ export class NavBarComponent implements OnDestroy {
     this.isAdmin = false;
   }
 
-  constructor(private service: AdminService) {
+  constructor(
+    private service: AdminService,
+              ) {
     const adminId = localStorage.getItem('adminId');
     const adminToken = localStorage.getItem('adminToken');
     if (adminId && adminToken) {

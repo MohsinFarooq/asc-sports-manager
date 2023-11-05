@@ -15,8 +15,8 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarToggle">
         <div class="d-lg-flex justify-content-lg-between w-100">
-          <ul class="navbar-nav mb-2">
-            <li *ngIf="isAdmin" class="nav-item">
+          <ul nz-menu nzMode="horizontal" class="d-flex gap-5">
+            <li *ngIf="isAdmin" class="nav-item d-flex align-items-center gap-2" nz-menu-item>
               <a
                 routerLink="../users"
                 routerLinkActive="active"
@@ -25,7 +25,7 @@
                 >Users</a
               >
             </li>
-            <li class="nav-item">
+            <li class="nav-item d-flex align-items-center gap-2" nz-menu-item>
               <a
                 routerLink="../students"
                 routerLinkActive="active"
@@ -34,7 +34,7 @@
               >
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item d-flex align-items-center gap-2" nz-menu-item>
               <a
                 routerLink="../events"
                 routerLinkActive="active"
@@ -42,7 +42,7 @@
                 >Events</a
               >
             </li>
-            <li class="nav-item">
+            <li class="nav-item d-flex align-items-center gap-2" nz-menu-item>
               <a
                 routerLink="../inventory"
                 routerLinkActive="active"
@@ -50,7 +50,7 @@
                 >Inventory</a
               >
             </li>
-            <li class="nav-item">
+            <li class="nav-item d-flex align-items-center gap-2" nz-menu-item>
               <a
                 routerLink="../expenses"
                 routerLinkActive="active"

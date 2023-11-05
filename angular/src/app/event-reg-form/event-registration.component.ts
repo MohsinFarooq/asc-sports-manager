@@ -10,6 +10,7 @@ import {EventParticipantService} from "./event-participant.service";
 export class EventRegistrationComponent {
   isOpen: boolean = true;
   participantForm: FormGroup;
+  
 
 
   constructor(
@@ -37,20 +38,22 @@ export class EventRegistrationComponent {
 
   submitForm() {
     const eventId = parseInt(localStorage.getItem('eventId') ?? '0');
-    const userId = parseInt(localStorage.getItem('userId') ?? '0');
+    const userEmail = (localStorage.getItem('userEmail') ?? '');
 
     const participantData = this.participantForm.value;
     const {fullname, agegroup, position, hasplayed} = participantData;
-    const hasPlayed = hasplayed === "Yes"; // converting the raw value: string into a boolean
-    const ageGroup = parseInt(agegroup) // converting the raw value : string into number
-    this.participantService.postParticipants(fullname, ageGroup, position, hasPlayed, userId, eventId).subscribe(
+    const hasPlayed = participantData.hasplayed === "Yes"; 
+    const ageGroup = parseInt(participantData.agegroup, 10)
+    this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed).subscribe(
       (response)=> {
         console.log('success')
 
     },
       (error) => {
         console.log(error)
+        console.log(eventId,userEmail);
         console.log('failed');
+
 
       }
     )

@@ -12,8 +12,8 @@ export class EventParticipantService {
 
   constructor(private http: HttpClient) {}
 
-  postParticipants(fullname: string, agegroup: number, position: string, hasplayed: boolean, userId: number | null, eventId: number | null): Observable<any> {
-    const data = {fullname, agegroup, position, hasplayed, userId, eventId};
+  postParticipants( userEmail: string , eventId: number | null,fullname: string, agegroup: number, position: string, hasplayed: boolean): Observable<any> {
+    const data = {userEmail, eventId,fullname, agegroup, position, hasplayed};
     return this.http.post(`${this.apiUrl}/participants`, data);
 
   }

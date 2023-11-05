@@ -10,25 +10,25 @@ export class ParticipantService {
   constructor(private prisma: PrismaService) {}
 
   async createParticipant(dto: ParticipantDto) {
-    const { eventId, userId } = dto;
+    const { eventId, userEmail } = dto;
 
    
     const existingParticipant = await this.prisma.participant.findFirst({
       where: {
         event_id: eventId,
-        user_id: userId,
+        userEmail: userEmail,
       },
     });
 
     if (existingParticipant) {
-      throw new BadRequestException(`User with ID ${userId} is already registered for this event.`);
+      throw new BadRequestException(`User with ID ${userEmail} is already registered for this event.`);
     }
 
     return this.prisma.participant.create({
       data: {
      
         event: {connect: { id:eventId } },
-        student: { connect: { id:userId } },
+        student: { connect: { email:userEmail } },
    
         position: dto.position,
         agegroup: dto.agegroup,

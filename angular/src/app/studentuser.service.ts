@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class StudentuserService {
+ 
   private apiUrl = 'http://localhost:3000';
 
   constructor(private http: HttpClient) {}
@@ -21,4 +22,5 @@ export class StudentuserService {
     const data = { email, address, mobile };
     return this.http.post(`${this.apiUrl}/student`, data);
   }
+  
 }

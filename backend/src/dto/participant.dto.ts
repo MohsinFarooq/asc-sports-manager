@@ -9,8 +9,8 @@ export class ParticipantDto {
 
 
   @IsNotEmpty()
-  @IsInt()
-  userId: number;
+  @IsString()
+  userEmail: string;
 
 
   @IsNotEmpty()

@@ -21,11 +21,11 @@
           <button
             type="button"
             class="btn btn-primary"
-            (click)="toggleEventRegForm(i)"
+            (click)="toggleEventRegForm(event.id)"
           >
             Register
           </button>
-          <app-event-registration *ngIf="showEventRegForm[i]"> </app-event-registration>
+          <app-event-registration *ngIf="showEventRegForm[event.id]"> </app-event-registration>
         </div>
       </div>
     </li>

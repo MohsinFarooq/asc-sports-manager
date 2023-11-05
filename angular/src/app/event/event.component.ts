@@ -18,6 +18,7 @@ export class EventComponent implements OnInit {
   showEventRegForm: boolean[] = [];
 
   toggleEventRegForm(index: number) {
+    localStorage.setItem('eventId', index.toString())
     if (this.showEventRegForm[index]) {
       this.showEventRegForm[index] = false;
       setTimeout(() => {

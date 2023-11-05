@@ -1,1 +1,36 @@
-<p>participants works!</p>
+<app-nav-bar></app-nav-bar>
+<div
+  class="tab-pane fade show active table-responsive"
+  id="participants"
+  role="tabpanel"
+  aria-labelledby="participants-tab"
+>
+  <nz-table
+    #Table
+    [nzData]="data"
+    [nzPageSizeOptions]="[10, 20, 50]"
+    nzShowSizeChanger="true"
+    nzHideOnSinglePage="true"
+    nzBordered
+  >
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age Group (U-)</th>
+        <th>Position</th>
+        <th>Has Played</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of Table.data">
+        <td>{{ data.fullname }}</td>
+        <td>{{ data.userEmail }}</td>
+
+        <td>{{ data.agegroup }}</td>
+        <td>{{ data.position }}</td>
+        <td>{{ data.hasplayed }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

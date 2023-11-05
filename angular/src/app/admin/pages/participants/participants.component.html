@@ -19,6 +19,10 @@
         <th>Name</th>
         <th>Email</th>
         <th>Age Group (U-)</th>
+        <th
+          [nzFilters]="listOfColumns[0].listOfFilter"
+          [nzFilterFn]="listOfColumns[0].filterFn"
+        >Sports</th>
         <th>Position</th>
         <th>Has Played</th>
       </tr>
@@ -27,8 +31,8 @@
       <tr *ngFor="let data of Table.data">
         <td>{{ data.fullname }}</td>
         <td>{{ data.userEmail }}</td>
-
         <td>{{ data.agegroup }}</td>
+        <td>{{ data.sports }}</td>
         <td>{{ data.position }}</td>
         <td>{{ data.hasplayed ? "Yes" : "No" }}</td>
       </tr>

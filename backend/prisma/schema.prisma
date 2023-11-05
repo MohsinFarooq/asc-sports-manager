@@ -122,6 +122,7 @@ model Participant {
   userEmail String
   event     Event   @relation(fields: [event_id], references: [id])
   student   Student @relation(fields: [userEmail], references: [email])
+  sports    String
 
   position   String
   agegroup   Int

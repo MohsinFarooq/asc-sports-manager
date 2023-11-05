@@ -33,6 +33,7 @@ export class ParticipantService {
         agegroup: dto.agegroup,
         fullname: dto.fullname,
         hasplayed: dto.hasplayed,
+        sports: dto.sports
       },
     });
   }

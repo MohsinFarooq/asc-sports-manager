@@ -17,6 +17,7 @@ export class EventParticipantService {
     agegroup: number,
     position: string,
     hasplayed: boolean,
+    sports: string,
   ): Observable<any> {
     const data = {
       userEmail,
@@ -25,6 +26,7 @@ export class EventParticipantService {
       agegroup,
       position,
       hasplayed,
+      sports
     };
     return this.http.post(`${this.apiUrl}/participants`, data);
   }

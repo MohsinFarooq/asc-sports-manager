@@ -23,6 +23,7 @@ export class EventRegistrationComponent {
       agegroup: ['', [Validators.required]],
       position: ['', [Validators.required]],
       hasplayed: [, [Validators.required]],
+      sports: ['', [Validators.required]]
 
     })
   }
@@ -41,10 +42,10 @@ export class EventRegistrationComponent {
     const userEmail = (localStorage.getItem('userEmail') ?? '');
 
     const participantData = this.participantForm.value;
-    const {fullname, agegroup, position, hasplayed} = participantData;
+    const {fullname, agegroup, position, hasplayed, sports} = participantData;
     const hasPlayed = participantData.hasplayed === "Yes";
     const ageGroup = parseInt(participantData.agegroup, 10)
-    this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed).subscribe(
+    this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed, sports).subscribe(
       (response)=> {
         console.log('success')
         this.isOpen = false;

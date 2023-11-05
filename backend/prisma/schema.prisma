@@ -104,34 +104,34 @@ model ExpensesEntry {
 }
 
 model Event {
-  id           Int          @id @default(autoincrement())
-  title        String       @unique
-  description  String       @db.Text
+  id           Int           @id @default(autoincrement())
+  title        String        @unique
+  description  String        @db.Text
   last_date    String
-  created_at   DateTime     @default(now())
-  updated_at   DateTime     @updatedAt
+  created_at   DateTime      @default(now())
+  updated_at   DateTime      @updatedAt
   participants Participant[]
 
   @@map("events")
 }
 
 model Participant {
-  id         Int      @id @default(autoincrement())
-  fullname   String
-  event_id   Int      
-  userEmail    String
-  event      Event   @relation(fields: [event_id], references: [id])
-  student    Student @relation(fields: [userEmail], references: [email])
+  id        Int     @id @default(autoincrement())
+  fullname  String
+  event_id  Int
+  userEmail String
+  event     Event   @relation(fields: [event_id], references: [id])
+  student   Student @relation(fields: [userEmail], references: [email])
+  sports    String
 
-  
   position   String
   agegroup   Int
-  hasplayed   Boolean
+  hasplayed  Boolean
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  
- @@unique([event_id, userEmail])
- @@map("participants")
+
+  @@unique([event_id, userEmail])
+  @@map("participants")
 }
 
 model dummy_data {

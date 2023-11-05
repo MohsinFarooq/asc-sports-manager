@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { StudentuserService } from '../studentuser.service';
-import { EventRegistrationComponent } from '../event-reg-form/event-registration.component';
 
 @Component({
   selector: 'app-event',
   templateUrl: './event.component.html',
   styleUrls: ['./event.component.scss'],
 })
-export class EventComponent {
+export class EventComponent implements OnInit {
   events: any;
   constructor(private userService: StudentuserService) {}
   ngOnInit(): void {

@@ -46,6 +46,14 @@ const routes: Routes = [
           import('./pages/login/login.module').then((m) => m.LoginModule),
         canActivate: [UserAuthGuard],
       },
+      {
+        path: 'participants',
+        loadChildren: () =>
+          import('./pages/participants/participants.module').then(
+            (m) => m.ParticipantsModule,
+          ),
+        canActivate: [UserGuard],
+      },
     ],
   },
 ];

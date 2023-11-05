@@ -38,12 +38,8 @@ export class ParticipantService {
       },
     });
   }
-  async getParticipantsByEventId(eventId: number): Promise<Participant[]> {
+  async getParticipants(): Promise<Participant[]> {
    
-    return this.prisma.participant.findMany({
-      where: {
-        event_id: eventId,
-      },
-    });
+    return this.prisma.participant.findMany();
   }
 }

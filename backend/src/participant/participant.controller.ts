@@ -22,9 +22,9 @@ export class ParticipantController {
       throw error;
     }
   }
-  @Get('/event/:eventId')
-  async getParticipantsByEventId(@Param('eventId') eventId: string) {
-    const participants = await this.participantService.getParticipantsByEventId(parseInt(eventId, 10));
+  @Get('/participant')
+  async getParticipants() {
+    const participants = await this.participantService.getParticipants();
     return participants;
   }
 }

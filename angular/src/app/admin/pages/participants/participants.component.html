@@ -1,6 +1,7 @@
 <app-nav-bar></app-nav-bar>
+<div class="container">
 <div
-  class="tab-pane fade show active table-responsive"
+  class="tab-pane fade show active table-responsive my-5"
   id="participants"
   role="tabpanel"
   aria-labelledby="participants-tab"
@@ -29,8 +30,9 @@
 
         <td>{{ data.agegroup }}</td>
         <td>{{ data.position }}</td>
-        <td>{{ data.hasplayed }}</td>
+        <td>{{ data.hasplayed ? "Yes" : "No" }}</td>
       </tr>
     </tbody>
   </nz-table>
+</div>
 </div>

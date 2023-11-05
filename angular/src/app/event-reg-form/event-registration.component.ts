@@ -47,6 +47,8 @@ export class EventRegistrationComponent {
     this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed).subscribe(
       (response)=> {
         console.log('success')
+        this.isOpen = false;
+        this.displaySuccessAlert()
 
     },
       (error) => {
@@ -57,8 +59,7 @@ export class EventRegistrationComponent {
 
       }
     )
-    this.isOpen = false;
-    this.displaySuccessAlert()
+
 
   }
 

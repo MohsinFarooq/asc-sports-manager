@@ -54,6 +54,12 @@ const routes: Routes = [
           ),
         canActivate: [UserGuard],
       },
+      {
+        path: 'teams',
+        loadChildren: () =>
+          import('./pages/teams/teams.module').then((m) => m.TeamsModule),
+        canActivate: [UserGuard],
+      },
     ],
   },
 ];

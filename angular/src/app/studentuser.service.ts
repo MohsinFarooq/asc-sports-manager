@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StudentuserService {
- 
-  private apiUrl = 'http://localhost:3000';
+
+  private apiUrl = environment.backendUrl
 
   constructor(private http: HttpClient) {}
   getEvents(): Observable<any> {
@@ -22,5 +23,5 @@ export class StudentuserService {
     const data = { email, address, mobile };
     return this.http.post(`${this.apiUrl}/student`, data);
   }
-  
+
 }

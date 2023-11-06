@@ -1,0 +1,255 @@
+[33mcommit f401aae67f4a2e7d5ce71670a8717deea326eedb[m[33m ([m[1;36mHEAD -> [m[1;32mparticipants_admin[m[33m, [m[1;31morigin/participants_admin[m[33m)[m
+Merge: d32cd1d a5bba8a
+Author: dartabish <dartabish01@gmail.com>
+Date:   Mon Nov 6 15:16:01 2023 +0530
+
+    Merge branch 'participants_admin' of https://github.com/MohsinFarooq/asc-sports-manager into participants_admin
+
+[33mcommit d32cd1d007c5999792719245d42368fafd0c2681[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Mon Nov 6 15:15:38 2023 +0530
+
+    added participant selection functionality
+
+[33mcommit a5bba8ade858a3705682b38cc5932c83a744ce0b[m
+Merge: da7e683 b4b2053
+Author: mohsin <mohsin@pragtex.com>
+Date:   Mon Nov 6 15:08:37 2023 +0530
+
+    Merge remote-tracking branch 'origin/participants_admin' into participants_admin
+
+[33mcommit 61ed2209abe9e317b71b25f0237795564b49c871[m
+Merge: da7e683 b4b2053
+Author: dartabish <dartabish01@gmail.com>
+Date:   Mon Nov 6 14:27:05 2023 +0530
+
+    Merge branch 'participants_admin' of https://github.com/MohsinFarooq/asc-sports-manager into participants_admin
+
+[33mcommit b4b205305813dc6446047cc140ea32c7f4fb26d3[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Mon Nov 6 14:02:50 2023 +0530
+
+    added registration automation
+
+[33mcommit da7e683fd139314e22e23ecbe9c259a3a8162c20[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 22:21:00 2023 +0530
+
+    added sports category to form & initialized filtering of participant data based on name
+
+[33mcommit 3a96dbc08b64d9506d9995d5c7fc5f7d48ca2aff[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 21:21:55 2023 +0530
+
+    fix alert ui bug
+
+[33mcommit d12abc784e213ffcfe8533e65945dd9f7a7e18f9[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 21:18:40 2023 +0530
+
+    fix http error
+
+[33mcommit 0d00324ba578465b40cd0837270e1e9954f6277c[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 21:04:50 2023 +0530
+
+    use Yes or No instead of boolean on frontend, and fix table spacing
+
+[33mcommit d7ce0deb6609ece66ea081905bfa154a92fbacb4[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sun Nov 5 20:56:35 2023 +0530
+
+    participant admin layout added
+
+[33mcommit d1212eec9d3c09ae0fe643b1b434fdeeb6f8d492[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sun Nov 5 20:55:03 2023 +0530
+
+    participant admin layout added
+
+[33mcommit f9b869ef517b1699445356500bc7cd16a9f29a8e[m
+Merge: 737730b 6bb399f
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sun Nov 5 20:49:57 2023 +0530
+
+    participant admin layout added
+
+[33mcommit 737730b9ed128349b3526cc788342ffc4aea491c[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sun Nov 5 20:48:23 2023 +0530
+
+    participant admin layout
+
+[33mcommit 6bb399f4c3986b6bfad4a722cc2275d9445c816c[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 20:40:47 2023 +0530
+
+    code clean, format prisma schema using CLI & added alert success on participation
+
+[33mcommit 385ce50ed9d45c7670a8c2b9f60900ddad165e1a[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sun Nov 5 15:22:11 2023 +0530
+
+    participant admin component
+
+[33mcommit 62881ebc07f69de1302ed752e06541300e39edcd[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 14:35:54 2023 +0530
+
+    update admin navigation UI
+
+[33mcommit a08fbfa6cd4698e13a0c5cc4cd8cafde3d496b83[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Sun Nov 5 14:03:54 2023 +0530
+
+    added submit button functionality
+
+[33mcommit 6f90762514a0236afb849131f2fe09dd6b52fefd[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sun Nov 5 02:02:46 2023 +0530
+
+    post participant data to backend host & refactor code to harmonize with standard angular nature
+
+[33mcommit 23c4bf8e8212eee597b19f313e67256adbf39ce2[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Sat Nov 4 15:58:50 2023 +0530
+
+    fixed event registration overlay issue & enhanced user interaction with the dashboard for event section
+
+[33mcommit e0484ce1aa90baa8a441bf0599a74a377a12ac89[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sat Nov 4 13:06:40 2023 +0530
+
+    renamed popup to event
+
+[33mcommit e2e44ef7a6771f856fbb2d72cb1420128f92c632[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Sat Nov 4 12:57:42 2023 +0530
+
+    added event registration form
+
+[33mcommit b8ac9bae25c417e105d68d7a8d293ce4d45e2996[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Sat Nov 4 12:57:00 2023 +0530
+
+    added eventparticipation api
+
+[33mcommit acaafe97738233f222d932f84f4b8bb8c89e5d98[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Sat Nov 4 11:08:31 2023 +0530
+
+    created  partcipant api
+
+[33mcommit 58e660c1825affad8e21bc191faaf6db3c419f3a[m
+Merge: 845cef0 74835d8
+Author: Mohsin <77955032+MohsinFarooq@users.noreply.github.com>
+Date:   Fri Nov 3 16:57:35 2023 +0530
+
+    Merge pull request #3 from MohsinFarooq/asc-sports-manager/local/tab
+    
+    api for participants
+
+[33mcommit 74835d8230c615da689a4af5f9fd6ca92febcb58[m[33m ([m[1;31morigin/asc-sports-manager/local/tab[m[33m)[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Fri Nov 3 16:47:38 2023 +0530
+
+    api for participants
+
+[33mcommit 845cef07211654dd6a8d6adf6b4492e8b124d3e1[m
+Merge: 28437b3 6b8bff1
+Author: dartabish <dartabish01@gmail.com>
+Date:   Fri Nov 3 11:15:46 2023 +0530
+
+    Merge branch 'asc-sports-manager/local/tab'
+
+[33mcommit 6b8bff1a0eb64b11d693ba33b554d039aefb4f84[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Fri Nov 3 00:44:28 2023 +0530
+
+    Edit user profile functionality
+
+[33mcommit 28437b3f87eab1e96d72627fbf8c3f8be527ee66[m
+Merge: e72b8c3 6a7a295
+Author: Mohsin <77955032+MohsinFarooq@users.noreply.github.com>
+Date:   Thu Nov 2 21:09:13 2023 +0530
+
+    Merge pull request #2 from MohsinFarooq/add_mail_support_for_student_approval_request
+    
+    added email integration for student request approval
+
+[33mcommit 6a7a2959291b8b70ba426820de57c4ca0516089d[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Thu Nov 2 21:07:52 2023 +0530
+
+    added email integration for student request approval
+
+[33mcommit 23c7e933a486379e27ff14b597ac4043c675ccf3[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Thu Nov 2 18:49:21 2023 +0530
+
+    scrollbar adjustment
+
+[33mcommit 88ae543062578e95ad3d7e95cb48d4c1f86cc1cb[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Thu Nov 2 18:37:33 2023 +0530
+
+    added svg images
+
+[33mcommit 6c583c83452569a2ae10695d5b96506d390f7534[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Thu Nov 2 18:19:13 2023 +0530
+
+    refactored UI for user profile and fixed the dummy_data schema and fixed compile errors
+
+[33mcommit b8bb4953b445b425fc05ebfb1899f336e9d1d199[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Thu Nov 2 17:26:02 2023 +0530
+
+    Request Validation
+
+[33mcommit e72b8c344f7a8da918a4b467aad2cb66456324d1[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Thu Nov 2 14:58:32 2023 +0530
+
+    added userprofile page
+
+[33mcommit a2c01468d987aba4a014927b06fbf7239e4e5802[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Wed Nov 1 22:42:58 2023 +0530
+
+    fixed form next iteration when password and confirm password don't match
+
+[33mcommit 1a727e187e57f71351fc59e1ef9174e3daafc986[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Wed Nov 1 22:20:39 2023 +0530
+
+    fixed form iteration when password and confirm password doesn't match
+
+[33mcommit 8ac9a4a32a43514dd8643cc1884e4d49d6b4d9e0[m
+Merge: 9bd4b4a 5fb1354
+Author: mohsin <mohsin@pragtex.com>
+Date:   Wed Nov 1 22:03:48 2023 +0530
+
+    Merge remote-tracking branch 'origin/master'
+
+[33mcommit 9bd4b4a3380f7d34d9975c581457bceb79c7ec5d[m
+Author: mohsin <mohsin@pragtex.com>
+Date:   Wed Nov 1 22:03:28 2023 +0530
+
+    added custom validator for phoneNumber validation
+
+[33mcommit 5fb13548d842e44ec739515daf729a230a4b3445[m
+Author: dartabish <dartabish01@gmail.com>
+Date:   Tue Oct 31 23:43:51 2023 +0530
+
+    Code cleanup/UI Adjustment/Sidebar addition
+
+[33mcommit 42842ed3b452b525768862aad753418548b9f7c8[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Tue Oct 31 21:07:45 2023 +0530
+
+    added sidebar
+
+[33mcommit 91d729c0e14fd9ee6b773052093ffe2f3472d67d[m
+Author: Mursleen12 <mohdmursleenkhan12@gmail.com>
+Date:   Tue Oct 31 17

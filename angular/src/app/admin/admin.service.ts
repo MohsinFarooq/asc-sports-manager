@@ -8,6 +8,7 @@ import { Item } from './models';
   providedIn: 'root',
 })
 export class AdminService {
+  constructor(private http: HttpClient) {}
   baseUrl = environment.backendUrl;
 
   getUsers(): Observable<any> {
@@ -118,6 +119,4 @@ export class AdminService {
       params: { year, month },
     });
   }
-
-  constructor(private http: HttpClient) {}
 }

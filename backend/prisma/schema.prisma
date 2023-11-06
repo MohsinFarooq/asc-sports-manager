@@ -42,8 +42,6 @@ model Student {
   @@map("students")
 }
 
-
-
 model Inventory {
   id         Int      @id @default(autoincrement())
   item       String
@@ -97,33 +95,41 @@ model Event {
 }
 
 model Participant {
-  id        Int     @id @default(autoincrement())
-  fullname  String
-  event_id  Int
-  userEmail String
-  event     Event   @relation(fields: [event_id], references: [id])
-  student   Student @relation(fields: [userEmail], references: [email])
-  sports    String
-
+  id         Int      @id @default(autoincrement())
+  fullname   String
+  event_id   Int
+  userEmail  String
+ sports     String
   position   String
   agegroup   Int
   hasplayed  Boolean
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
+  event      Event    @relation(fields: [event_id], references: [id])
+  student    Student  @relation(fields: [userEmail], references: [email])
 
   @@unique([event_id, userEmail])
   @@map("participants")
 }
 
 model dummy_data {
-  cus_reg   String  @db.VarChar(225)@unique
-  id        Int     @id @default(autoincrement())
-  full_name String  @db.VarChar(225)
+  cus_reg   String @unique @db.VarChar(225)
+  id        Int    @id @default(autoincrement())
+  full_name String @db.VarChar(225)
   batch     Int
- 
-
 
   @@map("dummy_data")
+}
+
+
+model teams {
+  id        Int     @id @default(autoincrement())
+  fullname  String
+  userEmail String
+  agegroup  Int
+  sports    String
+  position  String
+  hasplayed Boolean
 }
 
 enum Gender {

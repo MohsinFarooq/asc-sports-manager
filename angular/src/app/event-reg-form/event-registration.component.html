@@ -1,68 +1,71 @@
 <div class="card overlay p-5" *ngIf="isOpen">
   <div class="form-popup">
-  <form [formGroup]="participantForm">
-    <div class="mb-3">
-      <label class="form-label" for="full-name">Full Name</label>
-      <input
-        type="text"
-        class="form-control"
-        id="full-name"
-        aria-describedby="emailHelp"
-        placeholder="Enter full name"
-        formControlName="fullname"
-      />
-    </div>
-    <div class="mb-3">
-      <label class="form-label" for="agegroup">Age Group</label>
-      <select class="form-select" formControlName="agegroup">
-        <option selected>Select</option>
-        <option name="agegroup" value="14">U-14</option>
-        <option name="agegroup" value="18">U-18</option>
-      </select>
-    </div>
-    <div class="mb-3">
-      <label class="form-label" for="sports">Category</label>
-      <select class="form-select" formControlName="sports">
-        <option selected>Select</option>
-        <option name="sports" value="Cricket">Cricket</option>
-        <option name="sports" value="Football">Football</option>
-      </select>
-    </div>
-    <div class="mb-3">
-      <label class="form-label" for="position">Position</label>
-      <input
-        type="text"
-        class="form-control"
-        id="position"
-        placeholder="Preferred Role"
-        formControlName="position"
-      />
-    </div>
-    <div class="d-flex gap-2 mb-3">
-      <label class="form-label">Have you played before ?</label>
-      <label class="form-label" class="form-check-label" for="Yes"> Yes </label>
-      <input
-        class="form-check-input mx-1"
-        type="radio"
-        id="Yes"
-        formControlName="hasplayed"
-        value="Yes"
-      />
-      <label class="form-label" class="form-check-label" for="No"> No </label>
-      <input
-        class="form-check-input mx-1"
-        type="radio"
-        id="No"
-        formControlName="hasplayed"
-        value="No"
-      />
-    </div>
-  </form>
+    <form [formGroup]="participantForm">
+      <div class="mb-3">
+        <label class="form-label" for="full-name">Full Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="full-name"
+          aria-describedby="emailHelp"
+          placeholder="Enter full name"
+          formControlName="fullname"
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="agegroup">Age Group</label>
+        <select class="form-select" formControlName="agegroup">
+          <option selected>Select</option>
+          <option name="agegroup" value="14">U-14</option>
+          <option name="agegroup" value="18">U-18</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="sports">Category</label>
+        <select class="form-select" formControlName="sports">
+          <option selected>Select</option>
+          <option name="sports" value="Cricket">Cricket</option>
+          <option name="sports" value="Football">Football</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="position">Position</label>
+        <input
+          type="text"
+          class="form-control"
+          id="position"
+          placeholder="Preferred Role"
+          formControlName="position"
+        />
+      </div>
+      <div class="d-flex gap-2 mb-3">
+        <label class="form-label">Have you played before ?</label>
 
+        <input
+          class="form-check-input mx-1"
+          type="radio"
+          id="Yes"
+          formControlName="hasplayed"
+          value="Yes"
+        />
+        <label class="form-label" class="form-check-label" for="Yes">
+          Yes
+        </label>
 
-  <div class="d-flex gap-4">
-    <button class="btn btn-primary" (click)="submitForm()">Submit</button>
-    <button class="btn btn-primary" (click)="closeForm()">Cancel</button>
-  </div>
+        <input
+          class="form-check-input mx-1"
+          type="radio"
+          id="No"
+          formControlName="hasplayed"
+          value="No"
+        />
+        <label class="form-label" class="form-check-label" for="No"> No </label>
+      </div>
+    </form>
+
+    <div class="d-flex gap-4">
+      <button class="btn btn-primary" (click)="submitForm()">Submit</button>
+      <button class="btn btn-primary" (click)="closeForm()">Cancel</button>
+    </div>
   </div>
 </div>

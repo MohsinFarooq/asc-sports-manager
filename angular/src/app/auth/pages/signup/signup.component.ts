@@ -93,7 +93,7 @@ export class SignupComponent {
       const signupBody = { ...this.signupForm.value };
       delete signupBody.confirmPassword;
       signupBody.batch = Number(signupBody.batch);
-      console.log(signupBody);
+     
       this.authService.signup(signupBody).subscribe(() => {
         this.showDialogButton?.nativeElement.click();
       });

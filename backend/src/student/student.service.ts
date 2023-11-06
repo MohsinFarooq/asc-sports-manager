@@ -4,6 +4,13 @@ import { PrismaService } from '../prisma/prisma.service';
 import { HandleRequestDto } from '../dto';
 import { Student } from '@prisma/client';
 import { UpdateProfileDto } from 'src/dto/updateProfileData.dto';
+class CustomError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'CustomError';
+  }
+}
+
 
 @Injectable()
 export class StudentService {
@@ -14,6 +21,11 @@ export class StudentService {
       where: { email: dto.email },
     });
     if (request) {
+      const dummyData = await this.prisma.dummy_data.findUnique({
+        where: { cus_reg: request.cus_reg },
+      });
+      if(dummyData){
+        if (dummyData.cus_reg === request.cus_reg) {
       if (dto.approve) {
         await this.prisma.user.create({
           data: {
@@ -38,8 +50,18 @@ export class StudentService {
         });
       }
       await this.prisma.request.delete({ where: { email: dto.email } });
-    }
+    } else {
+      await this.prisma.request.delete({ where: { email: dto.email } });
+
   }
+}else{
+  await this.prisma.request.delete({ where: { email: dto.email } });
+ 
+
+}
+}
+}
+    
   async findOneByid(email: string): Promise<Student | null> {
     return this.prisma.student.findUnique({
       where: { email: email },

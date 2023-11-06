@@ -58,7 +58,7 @@ model Request {
   batch         Int
   created_at    DateTime     @default(now())
   updated_at    DateTime     @updatedAt
-  dummy_data    dummy_data[]
+ 
 
   @@map("requests")
 }
@@ -134,13 +134,13 @@ model Participant {
 }
 
 model dummy_data {
-  cus_reg   String  @db.VarChar(225)
+  cus_reg   String  @db.VarChar(225)@unique
   id        Int     @id @default(autoincrement())
   full_name String  @db.VarChar(225)
   batch     Int
-  reg_field Request @relation(fields: [cus_reg], references: [cus_reg])
+ 
 
-  @@index([cus_reg], map: "dummy_data_cus_reg_fkey")
+
   @@map("dummy_data")
 }
 

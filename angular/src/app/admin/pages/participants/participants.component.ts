@@ -4,6 +4,7 @@ import {
   ColumnItemParticipants,
   Participants,
 } from '../../models/participants.model';
+import { ParticipantsService } from './participants.service';
 
 interface ItemData {
   id: number;
@@ -15,8 +16,13 @@ interface ItemData {
   styleUrls: ['./participants.component.scss'],
 })
 export class ParticipantsComponent implements OnInit {
+  constructor(
+    private EventParticipantService: EventParticipantService,
+    private participantService: ParticipantsService,
+  ) {}
   data: any;
-  selectedRowData: any = null;
+  selectedRow: any = null;
+  selectedRows: any[] = [];
   listOfColumns: ColumnItemParticipants[] = [
     {
       name: 'Sports',
@@ -42,12 +48,32 @@ export class ParticipantsComponent implements OnInit {
   updateCheckedSet(id: number, checked: boolean): void {
     if (checked) {
       this.setOfCheckedId.add(id);
-      this.selectedRowData = this.data.find((data: any) => data.id === id);
-      console.log(this.selectedRowData);
+      this.selectedRow = this.data.find((data: any) => data.id === id);
+
+      if (this.selectedRow) {
+        this.selectedRows.push(this.selectedRow);
+      }
     } else {
       this.setOfCheckedId.delete(id);
-      this.selectedRowData = null;
+      this.selectedRows = this.selectedRows.filter((row: any) => row.id !== id);
     }
+  }
+
+  submitParticipants() {
+    this.selectedRows.forEach((participant) => {
+      const transformedData = {
+        fullname: participant.fullname,
+        userEmail: participant.userEmail,
+        agegroup: participant.agegroup,
+        hasplayed: participant.hasplayed,
+        sports: participant.sports,
+        position: participant.position,
+      };
+
+      this.participantService
+        .submitParticipants(transformedData)
+        .subscribe((response) => {});
+    });
   }
 
   onItemChecked(id: number, checked: boolean): void {
@@ -78,8 +104,6 @@ export class ParticipantsComponent implements OnInit {
   }
 
   ParticipantData: any[] = [{}];
-
-  constructor(private EventParticipantService: EventParticipantService) {}
 
   ngOnInit() {
     this.EventParticipantService.getParticipants().subscribe((response) => {

@@ -34,9 +34,7 @@ export class HandleRequestComponent implements OnDestroy {
         to_name: this.request.full_name,
         to_email: this.request.email,
       }, 'h1Vd9bsv2HMwk59d8');
-    } else {
-      this.modalClosed.emit();
-    }
+    } 
   }
 
   ngOnDestroy() {

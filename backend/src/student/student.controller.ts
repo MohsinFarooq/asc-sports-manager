@@ -9,10 +9,7 @@ import { UpdateProfileDto } from 'src/dto/updateProfileData.dto';
 export class StudentController {
   constructor(private service: StudentService) {}
 
-  @Post()
-  handleRequest(@Body() dto: HandleRequestDto) {
-    return this.service.handleRequest(dto);
-  }
+ 
 
   @Post()
   updateData(@Body() dto: UpdateProfileDto) {
@@ -23,10 +20,7 @@ export class StudentController {
   getStudents() {
     return this.service.getStudents();
   }
-  @Get('requests')
-  getRequests() {
-    return this.service.getRequests();
-  }
+
   @Get(':email')
   async findOne(@Param('email') email: string): Promise<Student | null> {
     return this.service.findOneByid(email);

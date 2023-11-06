@@ -1,9 +1,15 @@
+/* eslint-disable prettier/prettier */
 import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto, SignupDto } from '../dto';
 import * as argon from 'argon2';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { Observable,of } from 'rxjs';
+interface SignupResponse {
+  success: boolean;
+ 
+}
 
 @Injectable()
 export class AuthService {
@@ -26,26 +32,46 @@ export class AuthService {
       accessToken: token,
     };
   }
+  
 
-  async signup(dto: SignupDto) {
+  async signup(dto: SignupDto): Promise<Observable<any>> {
     const hash = await argon.hash(dto.password);
-    await this.prisma.request.create({
-      data: {
-        email: dto.email,
-        hash,
-        mobile_number: dto.mobileNumber,
-        full_name: dto.fullName,
-        parentage: dto.parentage,
-        gender: dto.gender,
-        address: dto.address,
-        cus_reg: dto.cusReg,
-        roll_number: dto.rollNumber,
-        course: dto.course,
-        dob: dto.dob,
-        batch: dto.batch,
-      },
+
+    
+    const dummyData = await this.prisma.dummy_data.findUnique({
+      where: { cus_reg: dto.cusReg },
     });
+
+    if (dummyData && dummyData.cus_reg === dto.cusReg) {
+  
+      await this.prisma.user.create({
+        data: {
+          email: dto.email,
+          hash,
+          student: {
+            create: {
+              email: dto.email,
+              mobile_number: dto.mobileNumber,
+              full_name: dto.fullName,
+              parentage: dto.parentage,
+              gender: dto.gender,
+              address: dto.address,
+              cus_reg: dto.cusReg,
+              roll_number: dto.rollNumber,
+              course: dto.course,
+              dob: dto.dob,
+              batch: dto.batch,
+            },
+          },
+        },
+      });
+      return of({ success: true });
+    } else {
+      return of({ success: false });
+     
+    }
   }
+
 
   async checkUniqueEmail(email: string) {
     return !(await this.prisma.user.findUnique({

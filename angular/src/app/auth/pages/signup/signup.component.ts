@@ -1,10 +1,14 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import {FormControl, FormGroup, ValidatorFn, Validators} from '@angular/forms';
 import { passwordMatchValidator } from '../../password-match.validator';
 import { UniqueEmailValidator } from '../../unique-email.validator';
 import { AuthService } from '../../auth.service';
 import {phoneNumberValidator} from "../../phoneNumber.validator";
-import {debounceTime, distinctUntilChanged} from "rxjs";
+import {debounceTime, distinctUntilChanged,Subscription} from "rxjs";
+import { Student } from '../../../../../src/app/admin/models/student.model';
+
+import emailjs from '@emailjs/browser';
+
 
 @Component({
   selector: 'app-signup',
@@ -15,9 +19,11 @@ export class SignupComponent {
   current = 0;
   signupForm: FormGroup;
   @ViewChild('showDialogButton') showDialogButton: ElementRef | undefined;
-
+  @ViewChild('errorDialogButton') errorDialogButton: ElementRef | undefined;
+  @Input() request: Student = {} as Student;
   constructor(
     private authService: AuthService,
+   
     emailUnique: UniqueEmailValidator,
   ) {
 
@@ -94,12 +100,25 @@ export class SignupComponent {
       delete signupBody.confirmPassword;
       signupBody.batch = Number(signupBody.batch);
      
-      this.authService.signup(signupBody).subscribe(() => {
+      this.authService.signup(signupBody).subscribe((response: any)  => {
+        if (response.success) {
         this.showDialogButton?.nativeElement.click();
-      });
+        emailjs.send("service_l4i9kbg","template_6mx224t",{
+          to_name: this.request.full_name,
+          to_email: this.signupForm.get('email')?.value,
+        }, 'h1Vd9bsv2HMwk59d8');
+    }else{
+      this.showErrorDialog();
+  
+    }
+  });
     } else {
       this.signupForm.setErrors({ allRequired: true });
     }
+  }
+  showErrorDialog() {
+    this.errorDialogButton?.nativeElement.click();
+   
   }
 
   areValidFields = (controls: string[]): boolean => {

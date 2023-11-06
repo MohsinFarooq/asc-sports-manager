@@ -11,12 +11,12 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { RouterOutlet } from '@angular/router';
 import { StudentRoutingModule } from './student-routing.module';
-import { RequestComponent } from './components/request/request.component';
-import { HandleRequestComponent } from './components/handle-request/handle-request.component';
+
+
 import { SharedModule } from '../../../shared/shared.module';
 
 @NgModule({
-  declarations: [StudentComponent, RequestComponent, HandleRequestComponent],
+  declarations: [StudentComponent],
   imports: [
     CommonModule,
     StudentRoutingModule,

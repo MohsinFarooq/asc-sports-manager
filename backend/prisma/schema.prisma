@@ -42,26 +42,7 @@ model Student {
   @@map("students")
 }
 
-model Request {
-  id            Int          @id @default(autoincrement())
-  email         String       @unique
-  hash          String
-  full_name     String
-  parentage     String
-  gender        Gender
-  mobile_number String
-  address       String
-  cus_reg       String       @unique
-  roll_number   String
-  course        String
-  dob           String
-  batch         Int
-  created_at    DateTime     @default(now())
-  updated_at    DateTime     @updatedAt
- 
 
-  @@map("requests")
-}
 
 model Inventory {
   id         Int      @id @default(autoincrement())

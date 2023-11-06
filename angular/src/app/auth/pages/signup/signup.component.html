@@ -324,8 +324,9 @@
         ></button>
       </div>
       <div class="modal-body">
-       Thank you for signing up! Your account is currently pending approval by our admin team.
-        Please keep an eye on your email inbox. You will receive an email notification as soon as your account is approved.
+       Thank you for signing up! Your have succesfully created an account.
+       You can login to your account now .
+        
       </div>
       <div class="modal-footer">
         <a routerLink="/auth">
@@ -341,7 +342,52 @@
     </div>
   </div>
 </div>
-
+<div
+  class="modal fade"
+  id="errorDialog"
+  tabindex="-1"
+  aria-labelledby="errorDialogLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="errorDialogLabel">
+          <i class="fa-solid fa-xmark" style="color: red; margin-right: 2rem"></i> Registration Failed
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+      You are not the registered student of this college.
+      Please contact with adminstrator or try again later.
+        
+      </div>
+      <div class="modal-footer">
+        <a routerLink="/auth">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<button
+  #errorDialogButton
+  type="button"
+  class="btn btn-primary d-none"
+  data-bs-toggle="modal"
+  data-bs-target="#errorDialog"
+></button>
 <button
   #showDialogButton
   type="button"

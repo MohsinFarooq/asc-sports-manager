@@ -10,7 +10,7 @@ import {EventParticipantService} from "./event-participant.service";
 export class EventRegistrationComponent {
   isOpen: boolean = true;
   participantForm: FormGroup;
-  
+
 
 
   constructor(
@@ -23,6 +23,7 @@ export class EventRegistrationComponent {
       agegroup: ['', [Validators.required]],
       position: ['', [Validators.required]],
       hasplayed: [, [Validators.required]],
+      sports: ['', [Validators.required]]
 
     })
   }
@@ -41,12 +42,14 @@ export class EventRegistrationComponent {
     const userEmail = (localStorage.getItem('userEmail') ?? '');
 
     const participantData = this.participantForm.value;
-    const {fullname, agegroup, position, hasplayed} = participantData;
-    const hasPlayed = participantData.hasplayed === "Yes"; 
+    const {fullname, agegroup, position, hasplayed, sports} = participantData;
+    const hasPlayed = participantData.hasplayed === "Yes";
     const ageGroup = parseInt(participantData.agegroup, 10)
-    this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed).subscribe(
+    this.participantService.postParticipants( userEmail ,eventId,fullname, ageGroup, position, hasPlayed, sports).subscribe(
       (response)=> {
         console.log('success')
+        this.isOpen = false;
+        this.displaySuccessAlert()
 
     },
       (error) => {
@@ -58,5 +61,20 @@ export class EventRegistrationComponent {
       }
     )
 
+
+  }
+
+  displaySuccessAlert() {
+
+    const alertPlaceholder = document.getElementById('successAlert');
+      const wrapper = document.createElement('div')
+      wrapper.innerHTML = [
+        `<div class="alert alert-${`success`} alert-dismissible" role="alert">`,
+        `   <div class="text-center">Your registration is successful.</div>`,
+        '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+        '</div>'
+      ].join('')
+
+      alertPlaceholder?.append(wrapper)
   }
 }

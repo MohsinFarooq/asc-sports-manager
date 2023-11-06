@@ -1,7 +1,6 @@
 /* eslint-disable prettier/prettier */
-import { forwardRef,Module } from '@nestjs/common';
-import { PrismaService } from './prisma/prisma.service';
-import { ParticipantService } from './participant/participant.service';
+import { Module } from '@nestjs/common';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
@@ -13,9 +12,9 @@ import { StudentModule } from './student/student.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { ExpenseModule } from './expense/expense.module';
 import { EventModule } from './event/event.module';
-import { ValidateRequestModule } from './validate-request/validate-request.module';
-import { ParticipantController } from './participant/participant.controller';
+
 import{ParticipantModule} from './participant/participant.module'
+
 
 
 @Module({
@@ -29,11 +28,10 @@ import{ParticipantModule} from './participant/participant.module'
     InventoryModule,
     ExpenseModule,
     EventModule,
-    ValidateRequestModule,
     ParticipantModule
     
   ],
-  controllers: [AppController],
+  controllers: [AppController, ],
   providers: [AppService,],
 })
 export class AppModule {}

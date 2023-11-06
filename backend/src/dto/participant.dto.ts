@@ -35,5 +35,9 @@ export class ParticipantDto {
   @IsNotEmpty()
   @IsInt()
   agegroup: number;
+
+  @IsNotEmpty()
+  @IsString()
+  sports: string;
   
 }

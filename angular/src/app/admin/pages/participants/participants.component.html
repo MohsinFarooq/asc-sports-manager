@@ -6,6 +6,18 @@
     role="tabpanel"
     aria-labelledby="participants-tab"
   >
+    <div class="send-request">
+      <button
+        class="mr-5"
+        nz-button
+        nzType="primary"
+        [disabled]="setOfCheckedId.size === 0"
+        (click)="submitParticipants()"
+      >
+        Submit
+      </button>
+      <span>Selected {{ setOfCheckedId.size }} items</span>
+    </div>
     <nz-table
       #Table
       [nzData]="data"

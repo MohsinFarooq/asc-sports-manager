@@ -12,4 +12,8 @@ export class TeamsService {
     getTeams(): Observable<any> {
         return this.http.get(`${this.baseUrl}/submit-participant/teams`);
       }
+    deleteTeams(fullname:string): Observable<any> {
+        const url = `${this.baseUrl}/submit-participant/delete/${fullname}`;
+        return this.http.delete(url);
+      }
 }

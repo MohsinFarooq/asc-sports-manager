@@ -29,7 +29,7 @@ export class ParticipantsComponent implements OnInit {
     private participantService: ParticipantsService,
     private cdr: ChangeDetectorRef,
     private router: Router,
-  ) {}
+  ) { }
   data: any;
   selectedRow: any = null;
   selectedRows: any[] = [];
@@ -73,9 +73,9 @@ export class ParticipantsComponent implements OnInit {
 
   submitParticipants() {
     this.selectedRows.forEach((participant) => {
-      
-    
-      
+
+
+
       const transformedData = {
         fullname: participant.fullname,
         userEmail: participant.userEmail,
@@ -97,7 +97,7 @@ export class ParticipantsComponent implements OnInit {
             },
             'P9R5lJWmagLnNOgzx',
           );
-          
+
           this.participantService
             .deleteParticipant(participant.userEmail)
             .subscribe(
@@ -108,22 +108,22 @@ export class ParticipantsComponent implements OnInit {
                 console.error('Error deleting participant data:', deleteError);
               },
             );
-            
+
           setTimeout(() => {
             this.router.routeReuseStrategy.shouldReuseRoute = () => false;
             this.router.onSameUrlNavigation = 'reload';
             this.router.navigate([this.router.url]);
 
           }, 2000)
-         
+
 
         });
-      
+
     });
-  
+
 
     this.displaySuccessAlert();
-  
+
   }
 
   onItemChecked(id: number, checked: boolean): void {
@@ -175,24 +175,24 @@ export class ParticipantsComponent implements OnInit {
 
     alertPlaceholder?.append(wrapper);
   }
-  deleteParticipants(){
+  deleteParticipants() {
     this.selectedRows.forEach((participant) => {
-     this.participantService.deleteAllParticipant(participant.sports)
-     .subscribe(
-      (deleteResponse) => {
-        console.log('Participant data deleted:', deleteResponse);
-      },
-      (deleteError) => {
-        console.error('Error deleting participant data:', deleteError);
-      },
-    );
-    setTimeout(() => {
-      this.router.routeReuseStrategy.shouldReuseRoute = () => false;
-      this.router.onSameUrlNavigation = 'reload';
-      this.router.navigate([this.router.url]);
+      this.participantService.deleteAllParticipant(participant.sports)
+        .subscribe(
+          (deleteResponse) => {
+            console.log('Participant data deleted:', deleteResponse);
+          },
+          (deleteError) => {
+            console.error('Error deleting participant data:', deleteError);
+          },
+        );
+      setTimeout(() => {
+        this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+        this.router.onSameUrlNavigation = 'reload';
+        this.router.navigate([this.router.url]);
 
-    }, 1000)
-  });
+      }, 1000)
+    });
   }
 }
 

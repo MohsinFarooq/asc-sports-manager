@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { SubmitParticipantDto } from 'src/dto/submit-participant.dto';
 import { teams } from '.prisma/client';
@@ -24,4 +24,23 @@ export class SubmitParticipantService {
       },
     });
   }
+ 
+    async deleteteams(fullname: string): Promise<void> {
+      const team = await this.prisma.teams.findFirst({
+        where: {
+          fullname: fullname,
+        },
+      });
+    
+      if (!team) {
+        throw new NotFoundException(`Participant with this fullname ${fullname} not found.`);
+      }
+    
+      await this.prisma.teams.delete({
+        where: {
+          id: team.id,
+        },
+      });
+    }
+  
 }

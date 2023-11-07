@@ -10,6 +10,15 @@
   padding-top: 1rem;
 }
 
+.card-title {
+  color: $deep-cerulean-900;
+  font-weight: 500;
+}
+
+#last-date {
+  font-weight: 600;
+}
+
 li {
   position: relative;
   list-style: none;

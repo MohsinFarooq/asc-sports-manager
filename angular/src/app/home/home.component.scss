@@ -42,3 +42,43 @@ li:hover {
 i {
   margin-right: 1rem;
 }
+
+  .user-card-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem;
+
+
+    &-inner {
+      background: linear-gradient(to right, #12c2e9, #c471ed, #f64f59);
+      width: calc(100% - 20rem) !important;
+      height: 10rem !important;
+      border-radius: 10px;
+      position: absolute;
+      left: 16rem;
+      top: 7rem;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      gap: 25rem;
+    }
+  }
+
+
+
+.date {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.welcome {
+  font-size: 2rem;
+  color: #ffffff;
+}
+.usersvg {
+  width: 7rem;
+  height: 7rem;
+}

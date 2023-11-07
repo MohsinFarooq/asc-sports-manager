@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { EventParticipantService } from 'src/app/event-reg-form/event-participant.service';
 import {
   ColumnItemParticipants,
   Participants,
 } from '../../models/participants.model';
 import { ParticipantsService } from './participants.service';
+import emailjs from '@emailjs/browser';
 
 interface ItemData {
   id: number;
@@ -72,8 +73,20 @@ export class ParticipantsComponent implements OnInit {
 
       this.participantService
         .submitParticipants(transformedData)
-        .subscribe((response) => {});
+        .subscribe((response) => {
+          emailjs.send(
+            'service_q3t8h1g',
+            'template_9b043fn',
+            {
+              to_name: participant.fullname,
+              to_email: participant.userEmail,
+            },
+            'P9R5lJWmagLnNOgzx',
+          );
+        });
     });
+
+    this.displaySuccessAlert();
   }
 
   onItemChecked(id: number, checked: boolean): void {
@@ -109,5 +122,19 @@ export class ParticipantsComponent implements OnInit {
     this.EventParticipantService.getParticipants().subscribe((response) => {
       this.data = response;
     });
+  }
+
+  displaySuccessAlert() {
+    const alertPlaceholder = document.getElementById('successAlert');
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = [
+      `<div class="alert alert-success alert-dismissible" role="alert">`,
+      `   <div class="text-center"> Participants have been successfully selected for teams. Please navigate
+      to the Teams tab for further details.</div>`,
+      '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+      '</div>',
+    ].join('');
+
+    alertPlaceholder?.append(wrapper);
   }
 }

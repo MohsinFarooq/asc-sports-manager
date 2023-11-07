@@ -3,8 +3,7 @@
   Events
 </div>
 
-<div id="successAlert">
-</div>
+<div id="alert"></div>
 <div *ngIf="events.length === 0" class="no-event">
   <nz-empty
     [nzNotFoundImage]="'../../../assets/images/calendar.png'"
@@ -28,12 +27,10 @@
           >
             Register
           </button>
-          <app-event-registration *ngIf="showEventRegForm[event.id]"> </app-event-registration>
+          <app-event-registration *ngIf="showEventRegForm[event.id]">
+          </app-event-registration>
         </div>
       </div>
     </li>
   </ul>
-
 </div>
-
-

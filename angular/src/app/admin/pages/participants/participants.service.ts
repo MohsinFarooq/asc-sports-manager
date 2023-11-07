@@ -17,4 +17,8 @@ export class ParticipantsService {
     const url = `${this.baseUrl}/participants/${userEmail}`;
     return this.http.delete(url);
   }
+  deleteAllParticipant(sports: string): Observable<any> {
+    const url = `${this.baseUrl}/participants/delete/${sports}`;
+    return this.http.delete(url);
+  }
 }

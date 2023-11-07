@@ -57,4 +57,21 @@ export class ParticipantService {
       },
     });
   }
+  async deleteParticipantsports(sports: string): Promise<void> {
+    const participant = await this.prisma.participant.findFirst({
+      where: {
+        sports: sports,
+      },
+    });
+  
+    if (!participant) {
+      throw new NotFoundException(`Participant with userEmail ${sports} not found.`);
+    }
+  
+    await this.prisma.participant.delete({
+      where: {
+        id: participant.id,
+      },
+    });
+  }
 }

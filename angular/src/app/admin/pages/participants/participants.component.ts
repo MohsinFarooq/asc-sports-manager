@@ -1,4 +1,10 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { EventParticipantService } from 'src/app/event-reg-form/event-participant.service';
 import {
   ColumnItemParticipants,
@@ -6,6 +12,7 @@ import {
 } from '../../models/participants.model';
 import { ParticipantsService } from './participants.service';
 import emailjs from '@emailjs/browser';
+import { Router } from '@angular/router';
 
 interface ItemData {
   id: number;
@@ -20,10 +27,14 @@ export class ParticipantsComponent implements OnInit {
   constructor(
     private EventParticipantService: EventParticipantService,
     private participantService: ParticipantsService,
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+  ) { }
   data: any;
   selectedRow: any = null;
   selectedRows: any[] = [];
+  maxParticipantsPerSport = 15;
+  participantsBySport: any = {};
   listOfColumns: ColumnItemParticipants[] = [
     {
       name: 'Sports',
@@ -62,6 +73,9 @@ export class ParticipantsComponent implements OnInit {
 
   submitParticipants() {
     this.selectedRows.forEach((participant) => {
+
+
+
       const transformedData = {
         fullname: participant.fullname,
         userEmail: participant.userEmail,
@@ -83,10 +97,33 @@ export class ParticipantsComponent implements OnInit {
             },
             'P9R5lJWmagLnNOgzx',
           );
+
+          this.participantService
+            .deleteParticipant(participant.userEmail)
+            .subscribe(
+              (deleteResponse) => {
+                console.log('Participant data deleted:', deleteResponse);
+              },
+              (deleteError) => {
+                console.error('Error deleting participant data:', deleteError);
+              },
+            );
+
+          setTimeout(() => {
+            this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+            this.router.onSameUrlNavigation = 'reload';
+            this.router.navigate([this.router.url]);
+
+          }, 2000)
+
+
         });
+
     });
 
+
     this.displaySuccessAlert();
+
   }
 
   onItemChecked(id: number, checked: boolean): void {
@@ -121,6 +158,7 @@ export class ParticipantsComponent implements OnInit {
   ngOnInit() {
     this.EventParticipantService.getParticipants().subscribe((response) => {
       this.data = response;
+      this.cdr.detectChanges();
     });
   }
 
@@ -137,4 +175,24 @@ export class ParticipantsComponent implements OnInit {
 
     alertPlaceholder?.append(wrapper);
   }
+  deleteParticipants() {
+    this.selectedRows.forEach((participant) => {
+      this.participantService.deleteAllParticipant(participant.sports)
+        .subscribe(
+          (deleteResponse) => {
+            console.log('Participant data deleted:', deleteResponse);
+          },
+          (deleteError) => {
+            console.error('Error deleting participant data:', deleteError);
+          },
+        );
+      setTimeout(() => {
+        this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+        this.router.onSameUrlNavigation = 'reload';
+        this.router.navigate([this.router.url]);
+
+      }, 1000)
+    });
+  }
 }
+

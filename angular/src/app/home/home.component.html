@@ -21,4 +21,17 @@
       </li>
     </ul>
   </nz-sider>
+  <div class="container user-card-dashboard">
+    <div class="container user-card-dashboard-inner">
+      <div class="left">
+      <div class="date">{{currentTime | date: 'MMMM d, y'}}</div>
+      <h4 class="welcome fw-bolder lead fs-3">Welcome back, {{data?.full_name}}!</h4>
+        <p style="color: white; font-size: 13px">Always stay updated in your student portal</p>
+      </div>
+      <div class="right">
+        <img src="assets/images/user.png" class="usersvg">
+      </div>
+    </div>
+  </div>
+
 </nz-layout>

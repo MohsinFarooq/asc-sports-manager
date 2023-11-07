@@ -1,33 +1,86 @@
 <app-nav-bar></app-nav-bar>
+<div id="successAlert"></div>
 <div class="container">
   <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
-      <button
-        class="nav-link active"
-        id="cricket-team-tab"
-        data-bs-toggle="tab"
-        data-bs-target="#cricket-team"
-        type="button"
-        role="tab"
-        aria-controls="cricket-team"
-        aria-selected="true"
-      >
+      <button class="nav-link active" id="cricket-team-tab" data-bs-toggle="tab" data-bs-target="#cricket-team"
+        type="button" role="tab" aria-controls="cricket-team" aria-selected="true" (click)="setActiveTab('cricket')">
         Cricket Team
       </button>
     </li>
     <li class="nav-item" role="presentation">
-      <button
-        class="nav-link"
-        id="football-team-tab"
-        data-bs-toggle="tab"
-        data-bs-target="#football-team"
-        type="button"
-        role="tab"
-        aria-controls="football-team"
-        aria-selected="false"
-      >
+      <button class="nav-link" id="football-team-tab" data-bs-toggle="tab" data-bs-target="#football-team" type="button"
+        role="tab" aria-controls="football-team" aria-selected="false" (click)="setActiveTab('football')">
         Football Team
       </button>
     </li>
   </ul>
+</div>
+<div class="container" *ngIf="activeTab === 'cricket'">
+  <div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active table-responsive" id="students" role="tabpanel" aria-labelledby="cricket-tab">
+      <nz-table #Table [nzData]="cricketData" [nzPageSizeOptions]="[10, 20, 50]" nzShowSizeChanger="true"
+        nzHideOnSinglePage="true" nzBordered>
+        <thead>
+          <tr>
+            <th nzCustomFilter>Full Name</th>
+
+            <th>Email</th>
+            <th>Age Group</th>
+            <th>Position</th>
+            <th>Past Participation</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let player of cricketData">
+            <td>{{ player.fullname }}</td>
+            <td>{{ player.userEmail }}</td>
+            <td>{{ player.agegroup }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.hasplayed ? "Yes" : "No" }}</td>
+            <td>
+              <a nzType="link" nz-button nz-popconfirm nzPopconfirmTitle="Sure to delete?"
+                (nzOnConfirm)="deleteRow(player.fullname)">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+</div>
+
+<div class="container" *ngIf="activeTab === 'football'">
+  <div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active table-responsive" id="students" role="tabpanel"
+      aria-labelledby="football-tab">
+      <nz-table #Table [nzData]="cricketData" [nzPageSizeOptions]="[10, 20, 50]" nzShowSizeChanger="true"
+        nzHideOnSinglePage="true" nzBordered>
+        <thead>
+          <tr>
+            <th nzCustomFilter>Full Name</th>
+
+            <th>Email</th>
+            <th>Age Group</th>
+            <th>Position</th>
+            <th>Past Participation</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let player of footballData">
+            <td>{{ player.fullname }}</td>
+            <td>{{ player.userEmail }}</td>
+            <td>{{ player.agegroup }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.hasplayed ? "Yes" : "No" }}</td>
+            <td>
+              <a nzType="link" nz-button nz-popconfirm nzPopconfirmTitle="Sure to delete?"
+                (nzOnConfirm)="deleteRow(player.fullname)">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
 </div>

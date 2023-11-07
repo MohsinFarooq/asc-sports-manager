@@ -8,4 +8,6 @@ const routes: Routes = [{ path: '', component: TeamsComponent }];
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class TeamsRoutingComponent {}
+export class TeamsRoutingComponent {
+  
+}

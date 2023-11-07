@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { AuthService } from '../auth/auth.service';
 import { Router } from '@angular/router';
 import { StudentuserService } from '../studentuser.service';
@@ -8,7 +8,10 @@ import { StudentuserService } from '../studentuser.service';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
+
+  currentTime: number = Date.now()
+  data:any;
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -46,5 +49,13 @@ export class HomeComponent {
         },
       );
     }
+  }
+
+  ngOnInit(): void {
+    this.userService.getuser().subscribe((response) => {
+      this.data = response
+
+    })
+
   }
 }

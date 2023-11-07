@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ParticipantDto } from '../dto/participant.dto';
 import { Participant } from '@prisma/client';
@@ -39,5 +39,39 @@ export class ParticipantService {
   }
   async getParticipants(): Promise<Participant[]> {
     return this.prisma.participant.findMany();
+  }
+  async deleteParticipant(userEmail: string): Promise<void> {
+    const participant = await this.prisma.participant.findFirst({
+      where: {
+        userEmail: userEmail,
+      },
+    });
+  
+    if (!participant) {
+      throw new NotFoundException(`Participant with userEmail ${userEmail} not found.`);
+    }
+  
+    await this.prisma.participant.delete({
+      where: {
+        id: participant.id,
+      },
+    });
+  }
+  async deleteParticipantsports(sports: string): Promise<void> {
+    const participant = await this.prisma.participant.findFirst({
+      where: {
+        sports: sports,
+      },
+    });
+  
+    if (!participant) {
+      throw new NotFoundException(`Participant with userEmail ${sports} not found.`);
+    }
+  
+    await this.prisma.participant.delete({
+      where: {
+        id: participant.id,
+      },
+    });
   }
 }

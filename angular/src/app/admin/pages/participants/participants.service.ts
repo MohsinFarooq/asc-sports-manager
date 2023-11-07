@@ -13,4 +13,8 @@ export class ParticipantsService {
   submitParticipants(data: any): Observable<any> {
     return this.http.post(`${this.baseUrl}/submit-participant`, data);
   }
+  deleteParticipant(userEmail: string) {
+    const url = `${this.baseUrl}/participants/${userEmail}`;
+    return this.http.delete(url);
+  }
 }

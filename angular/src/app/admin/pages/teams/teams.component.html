@@ -11,6 +11,7 @@
         role="tab"
         aria-controls="cricket-team"
         aria-selected="true"
+        (click)="setActiveTab('cricket')"
       >
         Cricket Team
       </button>
@@ -25,9 +26,117 @@
         role="tab"
         aria-controls="football-team"
         aria-selected="false"
+        (click)="setActiveTab('football')"
       >
         Football Team
       </button>
     </li>
   </ul>
 </div>
+<div class="container" *ngIf="activeTab === 'cricket'">
+  
+  
+    <div class="tab-content" id="myTabContent">
+      <div
+        class="tab-pane fade show active table-responsive"
+        id="students"
+        role="tabpanel"
+        aria-labelledby="cricket-tab"
+      >
+        <nz-table
+          #Table
+          [nzData]="cricketData"
+          [nzPageSizeOptions]="[10, 20, 50]"
+          nzShowSizeChanger="true"
+          nzHideOnSinglePage="true"
+          nzBordered
+        >
+          <thead>
+          <tr>
+            <th nzCustomFilter>
+              Full Name
+             
+            </th>
+            
+            <th>Email</th>
+            <th>AgeGroup</th>
+            <th>Sports</th>
+            <th>Position</th>
+            <th>Hasplayed</th>
+            
+           
+            
+            
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let player of cricketData">
+            <td>{{ player.fullname }}</td>
+            <td>{{ player.userEmail }}</td>
+            <td>{{player.agegroup}}</td>
+            <td>{{player.sports}}</td>
+            <td>{{player.position}}</td>
+            <td>{{ player.hasplayed }}</td>
+            
+          </tr>
+          </tbody>
+        </nz-table>
+      
+      </div>
+      
+    </div>
+  </div>
+
+
+<div class="container" *ngIf="activeTab === 'football'">
+  <div class="tab-content" id="myTabContent">
+    <div
+      class="tab-pane fade show active table-responsive"
+      id="students"
+      role="tabpanel"
+      aria-labelledby="football-tab"
+    >
+      <nz-table
+        #Table
+        [nzData]="cricketData"
+        [nzPageSizeOptions]="[10, 20, 50]"
+        nzShowSizeChanger="true"
+        nzHideOnSinglePage="true"
+        nzBordered
+      >
+        <thead>
+        <tr>
+          <th nzCustomFilter>
+            Full Name
+          
+          </th>
+          
+          <th>Email</th>
+          <th>AgeGroup</th>
+          <th>Sports</th>
+          <th>Position</th>
+          <th>Hasplayed</th>
+          
+         
+          
+          
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let player of footballData">
+          <td>{{ player.fullname }}</td>
+          <td>{{ player.userEmail }}</td>
+          <td>{{player.agegroup}}</td>
+          <td>{{player.sports}}</td>
+          <td>{{player.position}}</td>
+          <td>{{ player.hasplayed }}</td>
+          
+        </tr>
+        </tbody>
+      </nz-table>
+    
+    </div>
+    
+  </div>
+  </div>
+

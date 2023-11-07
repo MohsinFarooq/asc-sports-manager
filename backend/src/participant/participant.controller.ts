@@ -4,8 +4,9 @@ import {
   Controller,
   Post,
   Get,
-  Param,
+  Delete,
   BadRequestException,
+  Param,
 } from '@nestjs/common';
 import { ParticipantDto } from '../dto/participant.dto';
 import { ParticipantService } from './participant.service';
@@ -33,4 +34,18 @@ export class ParticipantController {
     const participants = await this.participantService.getParticipants();
     return participants;
   }
+  @Delete(':userEmail') 
+async deleteParticipant(@Param('userEmail') userEmail: string) {
+  try {
+    await this.participantService.deleteParticipant(userEmail); // Use 'userEmail' (without capital U) as the argument
+  } catch (error) {
+    if (error instanceof BadRequestException) {
+      throw new BadRequestException(error.message);
+    }
+
+    throw error;
+  }
 }
+  
+}
+

@@ -6,6 +6,7 @@ import {
 } from '../../models/participants.model';
 import { ParticipantsService } from './participants.service';
 import emailjs from '@emailjs/browser';
+import { Observable } from 'rxjs/internal/Observable';
 
 interface ItemData {
   id: number;
@@ -83,8 +84,11 @@ export class ParticipantsComponent implements OnInit {
             },
             'P9R5lJWmagLnNOgzx',
           );
+         
+        
         });
     });
+   
 
     this.displaySuccessAlert();
   }

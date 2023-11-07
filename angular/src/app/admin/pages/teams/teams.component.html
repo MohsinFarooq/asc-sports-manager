@@ -34,59 +34,44 @@
   </ul>
 </div>
 <div class="container" *ngIf="activeTab === 'cricket'">
-  
-  
-    <div class="tab-content" id="myTabContent">
-      <div
-        class="tab-pane fade show active table-responsive"
-        id="students"
-        role="tabpanel"
-        aria-labelledby="cricket-tab"
+  <div class="tab-content" id="myTabContent">
+    <div
+      class="tab-pane fade show active table-responsive"
+      id="students"
+      role="tabpanel"
+      aria-labelledby="cricket-tab"
+    >
+      <nz-table
+        #Table
+        [nzData]="cricketData"
+        [nzPageSizeOptions]="[10, 20, 50]"
+        nzShowSizeChanger="true"
+        nzHideOnSinglePage="true"
+        nzBordered
       >
-        <nz-table
-          #Table
-          [nzData]="cricketData"
-          [nzPageSizeOptions]="[10, 20, 50]"
-          nzShowSizeChanger="true"
-          nzHideOnSinglePage="true"
-          nzBordered
-        >
-          <thead>
+        <thead>
           <tr>
-            <th nzCustomFilter>
-              Full Name
-             
-            </th>
-            
+            <th nzCustomFilter>Full Name</th>
+
             <th>Email</th>
-            <th>AgeGroup</th>
-            <th>Sports</th>
+            <th>Age Group</th>
             <th>Position</th>
-            <th>Hasplayed</th>
-            
-           
-            
-            
+            <th>Past Participation</th>
           </tr>
-          </thead>
-          <tbody>
+        </thead>
+        <tbody>
           <tr *ngFor="let player of cricketData">
             <td>{{ player.fullname }}</td>
             <td>{{ player.userEmail }}</td>
-            <td>{{player.agegroup}}</td>
-            <td>{{player.sports}}</td>
-            <td>{{player.position}}</td>
-            <td>{{ player.hasplayed }}</td>
-            
+            <td>{{ player.agegroup }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.hasplayed ? "Yes" : "No" }}</td>
           </tr>
-          </tbody>
-        </nz-table>
-      
-      </div>
-      
+        </tbody>
+      </nz-table>
     </div>
   </div>
-
+</div>
 
 <div class="container" *ngIf="activeTab === 'football'">
   <div class="tab-content" id="myTabContent">
@@ -105,38 +90,25 @@
         nzBordered
       >
         <thead>
-        <tr>
-          <th nzCustomFilter>
-            Full Name
-          
-          </th>
-          
-          <th>Email</th>
-          <th>AgeGroup</th>
-          <th>Sports</th>
-          <th>Position</th>
-          <th>Hasplayed</th>
-          
-         
-          
-          
-        </tr>
+          <tr>
+            <th nzCustomFilter>Full Name</th>
+
+            <th>Email</th>
+            <th>Age Group</th>
+            <th>Position</th>
+            <th>Past Participation</th>
+          </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let player of footballData">
-          <td>{{ player.fullname }}</td>
-          <td>{{ player.userEmail }}</td>
-          <td>{{player.agegroup}}</td>
-          <td>{{player.sports}}</td>
-          <td>{{player.position}}</td>
-          <td>{{ player.hasplayed }}</td>
-          
-        </tr>
+          <tr *ngFor="let player of footballData">
+            <td>{{ player.fullname }}</td>
+            <td>{{ player.userEmail }}</td>
+            <td>{{ player.agegroup }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.hasplayed ? "Yes" : "No" }}</td>
+          </tr>
         </tbody>
       </nz-table>
-    
     </div>
-    
   </div>
-  </div>
-
+</div>

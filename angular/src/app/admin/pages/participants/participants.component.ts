@@ -111,9 +111,13 @@ export class ParticipantsComponent implements OnInit {
                 console.error('Error deleting participant data:', deleteError);
               },
             );
-          this.router.routeReuseStrategy.shouldReuseRoute = () => false;
-          this.router.onSameUrlNavigation = 'reload';
-          this.router.navigate([this.router.url]);
+          setTimeout(() => {
+            this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+            this.router.onSameUrlNavigation = 'reload';
+            this.router.navigate([this.router.url]);
+
+          }, 2000)
+
         });
     });
 

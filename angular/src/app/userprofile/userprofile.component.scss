@@ -1,7 +1,8 @@
 @import "../../assets/styles/colors.scss";
-@import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;400;700&display=swap");
+
 .card-header {
-  font-family: "Solitreo", cursive;
+  font-family: "Poppins", sans-serif;
   color: $deep-cerulean-900;
   font-weight: 1000;
   font-size: 3rem;
@@ -35,4 +36,8 @@
 
 .border {
   border: 1px solid #ddd !important;
+}
+
+i {
+  padding-right: 1rem;
 }

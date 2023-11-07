@@ -1,9 +1,9 @@
 @import "../../../../assets/styles/colors";
-@import url("https://fonts.googleapis.com/css2?family=Solitreo&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;400;700&display=swap");
 
 :host {
   .logo {
-    font-family: "Solitreo", cursive;
+    font-family: "Poppins", sans-serif;
     color: $deep-cerulean-900;
   }
 
@@ -26,12 +26,11 @@
       position: absolute;
       bottom: -1.2rem;
     }
-
   }
 
-  .steps-content {
+  a {
+    margin-right: 0;
   }
-
 
   .steps-action {
     margin-top: 24px;

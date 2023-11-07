@@ -236,14 +236,25 @@
                   </select>
                 </div>
                 <div class="mb-3">
-                  <label class="col-form-label-sm" for="mobile-number">Contact number</label>
+                  <label class="col-form-label-sm" for="mobile-number"
+                    >Contact number</label
+                  >
                   <input
                     type="text"
                     id="mobile-number"
                     class="form-control form-control-sm"
                     formControlName="mobileNumber"
                   />
-                  <div class="validation_text text-danger" style="bottom: 3.8rem" *ngIf="signupForm.get('mobileNumber')?.hasError('invalidPhoneNumber') && signupForm.get('mobileNumber')?.dirty">
+                  <div
+                    class="validation_text text-danger"
+                    style="bottom: 3.8rem"
+                    *ngIf="
+                      signupForm
+                        .get('mobileNumber')
+                        ?.hasError('invalidPhoneNumber') &&
+                      signupForm.get('mobileNumber')?.dirty
+                    "
+                  >
                     Please enter a 10-digit phone number.
                   </div>
                 </div>
@@ -314,7 +325,11 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="signupDialogLabel">
-          <i class="fa-solid fa-check" style="color: #2ac660; margin-right: 2rem"></i> Registration completed successfully
+          <i
+            class="fa-solid fa-check"
+            style="color: #2ac660; margin-right: 2rem"
+          ></i>
+          Registration completed successfully
         </h5>
         <button
           type="button"
@@ -324,9 +339,8 @@
         ></button>
       </div>
       <div class="modal-body">
-       Thank you for signing up! Your have succesfully created an account.
-       You can login to your account now .
-        
+        Thank you for signing up! Your have succesfully created an account. You
+        can login to your account now .
       </div>
       <div class="modal-footer">
         <a routerLink="/auth">
@@ -353,7 +367,11 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="errorDialogLabel">
-          <i class="fa-solid fa-xmark" style="color: red; margin-right: 2rem"></i> Registration Failed
+          <i
+            class="fa-solid fa-xmark"
+            style="color: red; margin-right: 2rem"
+          ></i>
+          Registration Failed
         </h5>
         <button
           type="button"
@@ -363,9 +381,8 @@
         ></button>
       </div>
       <div class="modal-body">
-      You are not the registered student of this college.
-      Please contact with adminstrator or try again later.
-        
+        You are not the registered student of this college. Please contact with
+        adminstrator or try again later.
       </div>
       <div class="modal-footer">
         <a routerLink="/auth">

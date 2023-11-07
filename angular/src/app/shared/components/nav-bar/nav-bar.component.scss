@@ -3,11 +3,13 @@
 
 :host {
   .logo {
-    font-family: "Solitreo", cursive;
     color: $deep-cerulean-900;
-    margin-right: 4rem;
+    margin-right: 0rem;
   }
 
+  .container {
+    margin-left: 60px;
+  }
   .btn {
     background: $deep-cerulean-500;
     color: white;
